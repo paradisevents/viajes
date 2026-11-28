@@ -33,9 +33,13 @@
       --radius: 18px;
       --safe-b: env(safe-area-inset-bottom, 0px);
       --safe-t: env(safe-area-inset-top, 0px);
+      --days-nav-h: 3.4rem;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--days-nav-h) + var(--safe-t));
+    }
     body {
       margin: 0;
       background: var(--paper);
@@ -140,6 +144,7 @@
       overflow: hidden;
       border: 1px solid var(--line);
       box-shadow: var(--shadow);
+      scroll-margin-top: calc(var(--days-nav-h) + var(--safe-t) + .25rem);
     }
     .day.is-today { outline: 3px solid var(--wine); outline-offset: 3px; }
     .day-cover {
@@ -301,9 +306,58 @@
       text-align: center;
     }
     .hoy-card[hidden] { display: none !important; }
+    nav.days-nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246,239,228,.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding-top: var(--safe-t);
+    }
+    nav.days-nav .inner {
+      width: min(42rem, 100%);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: nowrap;
+      gap: .35rem;
+      padding: .4rem .75rem;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+    nav.days-nav a {
+      flex: 1 0 auto;
+      white-space: nowrap;
+      text-align: center;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+      padding: .4rem .7rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+    nav.days-nav a.is-active {
+      background: var(--wine-deep);
+      color: #fffaf3;
+      border-color: var(--wine-deep);
+    }
   </style>
 </head>
 <body>
+  <nav class="days-nav" aria-label="Días del viaje">
+    <div class="inner">
+      <a href="#d29">Dom 29</a>
+      <a href="#d30">Lun 30</a>
+      <a href="#d1">Mar 1</a>
+      <a href="#d2">Mié 2</a>
+      <a href="#d3">Jue 3</a>
+    </div>
+  </nav>
   <header class="hero">
     <div class="wrap">
       <p class="eyebrow">Chuleta de viaje</p>
@@ -330,14 +384,14 @@
         <p><span class="tag">Domingo 29</span></p>
         <p>Mañana en Madrid: cuello, cartilla sanitaria, seguro, DNI y check-in <strong>antes de las 12:55</strong>.</p>
         <p>Vuelo QS1057 · 13:55 MAD → 16:50 PRG · loc. 9J6WU9.</p>
-        <p>Por la noche: <a class="map" href="https://www.google.com/maps/search/?api=1&query=Starom%C4%9Bstsk%C3%A9%20n%C3%A1m%C4%9Bst%C3%AD%2C%20Praha" target="_blank" rel="noopener">Plaza de la Ciudad Vieja</a>, mercado, <a class="map" href="https://www.google.com/maps/search/?api=1&query=Reloj%20Astron%C3%B3mico%2C%20Starom%C4%9Bstsk%C3%A9%20n%C3%A1m%C4%9Bst%C3%AD%2C%20Praha" target="_blank" rel="noopener">Reloj Astronómico</a> y <a class="map" href="https://www.google.com/maps/search/?api=1&query=Iglesia%20de%20T%C3%BDn%2C%20Starom%C4%9Bstsk%C3%A9%20n%C3%A1m%C4%9Bst%C3%AD%2C%20Praha" target="_blank" rel="noopener">Týn</a>. Si os movéis en transporte, billete de 90 min (46 CZK); el bono de 72 h mejor el lunes.</p>
+        <p>Por la noche: <a class="map" href="https://www.google.com/maps/search/?api=1&query=Starom%C4%9Bstsk%C3%A9%20n%C3%A1m%C4%9Bst%C3%AD%2C%20Praha" target="_blank" rel="noopener">Plaza de la Ciudad Vieja</a>, mercado, <a class="map" href="https://www.google.com/maps/search/?api=1&query=Reloj%20Astron%C3%B3mico%2C%20Starom%C4%9Bstsk%C3%A9%20n%C3%A1m%C4%9Bst%C3%AD%2C%20Praha" target="_blank" rel="noopener">Reloj Astronómico</a> y <a class="map" href="https://www.google.com/maps/search/?api=1&query=Iglesia%20de%20T%C3%BDn%2C%20Starom%C4%9Bstsk%C3%A9%20n%C3%A1m%C4%9Bst%C3%AD%2C%20Praha" target="_blank" rel="noopener">Týn</a>. Si os movéis en transporte, comprad un billete de 90 min (46 CZK, unos 1,90 €) en la app PID Lítačka y activadlo un minuto antes de subir.</p>
         <p><a href="#d29">Ver el día completo →</a></p>
       </article>
       <article class="card hoy-card" data-day="2026-11-30" hidden>
         <p><span class="tag">Lunes 30</span></p>
-        <p>Activar el bono de 72 h en PID Lítačka al menos 60 s antes del metro.</p>
+        <p>Si vais en metro, comprad un billete de 90 min (46 CZK, unos 1,90 €) en la app PID Lítačka y activadlo un minuto antes de subir.</p>
         <p>9:45 en <a class="map" href="https://www.google.com/maps/search/?api=1&query=metro%20Malostr%C3%A1nsk%C3%A1%2C%20Praha" target="_blank" rel="noopener">metro Malostránská</a> · tour 10:00 (ID A42511538).</p>
-        <p>14:00 <a class="map" href="https://www.google.com/maps/search/?api=1&query=Pork%27s%20Mosteck%C3%A1%2C%20Mosteck%C3%A1%2016%2C%20Praha" target="_blank" rel="noopener">Pork's Mostecká</a> — por confirmar con Nuria.</p>
+        <p>14:00 <a class="map" href="https://www.google.com/maps/search/?api=1&query=Pork%27s%20Vodi%C4%8Dkova%2C%20Vodi%C4%8Dkova%2017%2C%20Praha%201" target="_blank" rel="noopener">Pork's Vodičkova</a> (Vodičkova 17, Praha 1). Confirmada por email, 2 personas, a nombre de Álvaro Tomás García.</p>
         <p>Noche: mercadillos.</p>
         <p><a href="#d30">Ver el día completo →</a></p>
       </article>
@@ -437,8 +491,7 @@
             <li><time>19:00</time><div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Starom%C4%9Bstsk%C3%A9%20n%C3%A1m%C4%9Bst%C3%AD%2C%20Praha" target="_blank" rel="noopener">Plaza de la Ciudad Vieja</a>, mercado, <a class="map" href="https://www.google.com/maps/search/?api=1&query=Reloj%20Astron%C3%B3mico%2C%20Starom%C4%9Bstsk%C3%A9%20n%C3%A1m%C4%9Bst%C3%AD%2C%20Praha" target="_blank" rel="noopener">Reloj Astronómico</a> e iglesia de <a class="map" href="https://www.google.com/maps/search/?api=1&query=Iglesia%20de%20T%C3%BDn%2C%20Starom%C4%9Bstsk%C3%A9%20n%C3%A1m%C4%9Bst%C3%AD%2C%20Praha" target="_blank" rel="noopener">Týn</a>.</div></li>
             <li><time>Cena</time><div>Puestos del mercado, o <a class="map" href="https://www.google.com/maps/search/?api=1&query=Lok%C3%A1l%20Dlouh%C3%A1%2C%20Praha" target="_blank" rel="noopener">Lokál Dlouhá</a> / <a class="map" href="https://www.google.com/maps/search/?api=1&query=Lok%C3%A1l%20Hamburk%2C%20Praha" target="_blank" rel="noopener">Lokál Hamburk</a>.</div></li>
           </ol>
-          <p class="note">Si salís a los mercadillos el domingo por la noche, usad un billete de 90 min (46 CZK) por persona, no el bono de 72 h: si lo activáis sobre las 18:30, caducaría el miércoles a la misma hora. El parking P2 T2 de Madrid ya está pagado.</p>
-          <p class="note">En Praga, si aún no está confirmada la mesa de Pork's, se puede pasar en persona a reservar la comida del lunes a las 14:00 (<a class="map" href="https://www.google.com/maps/search/?api=1&query=Pork%27s%20Mosteck%C3%A1%2C%20Mosteck%C3%A1%2016%2C%20Praha" target="_blank" rel="noopener">Mostecká 16</a>).</p>
+          <p class="note">Si salís a los mercadillos el domingo por la noche, usad un billete de 90 min (46 CZK, unos 1,90 €) por persona, en la app PID Lítačka. Activadlo un minuto antes de subir. El parking P2 T2 de Madrid ya está pagado.</p>
         </div>
       </article>
 
@@ -451,7 +504,7 @@
         </div>
         <div class="day-body">
           <ol class="tl">
-            <li><time>Mañana</time><div>Activar el bono de 72 h en la app PID Lítačka, al menos 60 s antes de entrar al metro (hacia Malostranská). 340 CZK por persona (~13,90 €; 680 CZK los dos). Cubre lunes a miércoles.</div></li>
+            <li><time>Mañana</time><div>Si vais en metro al tour, comprad un billete de 90 min (46 CZK, unos 1,90 €) en la app PID Lítačka y activadlo un minuto antes de subir.</div></li>
             <li><time>9:45</time><div>Encuentro en la salida del <a class="map" href="https://www.google.com/maps/search/?api=1&query=metro%20Malostr%C3%A1nsk%C3%A1%2C%20Praha" target="_blank" rel="noopener">metro Malostránská</a> (línea A).</div></li>
             <li><time>10:00</time><div>Free tour, 2 personas, a nombre de Nuria. Kafka, <a class="map" href="https://www.google.com/maps/search/?api=1&query=Kampa%2C%20Praha" target="_blank" rel="noopener">Kampa</a>, <a class="map" href="https://www.google.com/maps/search/?api=1&query=Puente%20Carlos%2C%20Praha" target="_blank" rel="noopener">Puente Carlos</a>, <a class="map" href="https://www.google.com/maps/search/?api=1&query=Klementinum%2C%20Praha" target="_blank" rel="noopener">Klementinum</a>. Termina hacia las 12:30 en <a class="map" href="https://www.google.com/maps/search/?api=1&query=Mal%C3%A9%20n%C3%A1m%C4%9Bst%C3%AD%2C%20Praha" target="_blank" rel="noopener">Malé náměstí</a> (Ciudad Vieja). Propina recomendada: 10–15 € por persona.
               <div class="code">
@@ -460,8 +513,9 @@
       <button type="button" class="copy" data-copy="A42511538" aria-label="Copiar A42511538">Copiar</button>
     </div>
             </div></li>
-            <li><time>14:00</time><div>Comida en <a class="map" href="https://www.google.com/maps/search/?api=1&query=Pork%27s%20Mosteck%C3%A1%2C%20Mosteck%C3%A1%2016%2C%20Praha" target="_blank" rel="noopener">Pork's Mostecká</a> (<a class="map" href="https://www.google.com/maps/search/?api=1&query=Pork%27s%20Mosteck%C3%A1%2C%20Mosteck%C3%A1%2016%2C%20Praha" target="_blank" rel="noopener">Mostecká 16</a>, a los pies del <a class="map" href="https://www.google.com/maps/search/?api=1&query=Puente%20Carlos%2C%20Praha" target="_blank" rel="noopener">Puente Carlos</a>). Mesa pedida para 2, a nombre de Álvaro, interior tranquilo; preferencia Mostecká. <strong>Aún no hay confirmación</strong> en el correo de Álvaro: comprobarlo con Nuria antes de hacer otra reserva.
-              <a class="call" href="tel:+420725181828"><div><strong>Pork's</strong><span>+420 725 181 828</span></div><span class="btn">Llamar</span></a>
+            <li><time>14:00</time><div>Comida en <a class="map" href="https://www.google.com/maps/search/?api=1&query=Pork%27s%20Vodi%C4%8Dkova%2C%20Vodi%C4%8Dkova%2017%2C%20Praha%201" target="_blank" rel="noopener">Pork's Vodičkova</a> (<a class="map" href="https://www.google.com/maps/search/?api=1&query=Pork%27s%20Vodi%C4%8Dkova%2C%20Vodi%C4%8Dkova%2017%2C%20Praha%201" target="_blank" rel="noopener">Vodičkova 17, Praha 1</a>). Mesa confirmada por email para 2 personas, a nombre de Álvaro Tomás García. Contacto: Vladimír Buřič.
+              <a class="call" href="tel:+420775151518"><div><strong>Vladimír Buřič · Pork's</strong><span>+420 775 151 518</span></div><span class="btn">Llamar</span></a>
+              <p class="small"><a href="mailto:vodickova@porks.cz">vodickova@porks.cz</a></p>
             </div></li>
             <li><time>Noche</time><div>Mercadillos (por ejemplo en <a class="map" href="https://www.google.com/maps/search/?api=1&query=N%C3%A1m%C4%9Bst%C3%AD%20Republiky%2C%20Praha" target="_blank" rel="noopener">Náměstí Republiky</a>).</div></li>
           </ol>
@@ -481,7 +535,7 @@
           <p>Álvaro quiere ver el <a class="map" href="https://www.google.com/maps/search/?api=1&query=Castillo%20de%20Praga%2C%20Praha" target="_blank" rel="noopener">Castillo de Praga</a> entero este día. La entrada del Circuito Principal vale 2 días (por si hiciera falta).</p>
           <ol class="tl">
             <li><time>9:45</time><div>Encuentro en <a class="map" href="https://www.google.com/maps/search/?api=1&query=Starbucks%2C%20Malostransk%C3%A9%20n%C3%A1m%C4%9Bst%C3%AD%2C%20Praha" target="_blank" rel="noopener">Malostranské náměstí, frente al Starbucks</a>. Guía con distintivo rosa Civitatis o gris Torres de Praga. Si llegáis más de 15 min tarde, no esperan.</div></li>
-            <li><time>10:00</time><div>Free tour del castillo, 2 personas, a nombre de Nuria. Dura 2 h 30 (hasta ~12:30). Sube en tranvía (el bono de 72 h vale; si no, billete de 90 min). Propina recomendada: 10–15 € por persona.
+            <li><time>10:00</time><div>Free tour del castillo, 2 personas, a nombre de Nuria. Dura 2 h 30 (hasta ~12:30). Sube en tranvía. Comprad un billete de 90 min (46 CZK, unos 1,90 €) en la app PID Lítačka y activadlo un minuto antes de subir. Propina recomendada: 10–15 € por persona.
               <div class="code">
       <span class="code-label">ID del tour</span>
       <span class="code-val" data-copy="A42625645">A42625645</span>
@@ -543,7 +597,7 @@
             <li><time>07:25</time><div>Mostrador de facturación en PRG: 07:25–09:15. Check-in online hasta las 08:55.</div></li>
             <li><time>09:55</time><div>Vuelo QS1056 / UX3852, Praga <a class="map" href="https://www.google.com/maps/search/?api=1&query=Prague%20Airport%20Terminal%202" target="_blank" rel="noopener">Terminal 2</a> → Madrid T2 13:05. Localizador 9J6WU9.</div></li>
           </ol>
-          <p class="note">Alternativa más barata: <a class="map" href="https://www.google.com/maps/search/?api=1&query=metro%20Muzeum%2C%20Praha" target="_blank" rel="noopener">metro Muzeum</a> (línea A) → <a class="map" href="https://www.google.com/maps/search/?api=1&query=N%C3%A1dra%C5%BE%C3%AD%20Veleslav%C3%ADn%2C%20Praha" target="_blank" rel="noopener">Nádraží Veleslavín</a> → trolebús 59 hasta T2, unos 40–50 min. Billete de 90 min, 46 CZK (el bono de 72 h, si se activó el lunes, ya no cubre el jueves). El Airport Express sale de Hlavní nádraží, 200 CZK por persona, y no vale el bono PID. Con maletas, Bolt o Uber sigue siendo lo más cómodo.</p>
+          <p class="note">Alternativa más barata: <a class="map" href="https://www.google.com/maps/search/?api=1&query=metro%20Muzeum%2C%20Praha" target="_blank" rel="noopener">metro Muzeum</a> (línea A) → <a class="map" href="https://www.google.com/maps/search/?api=1&query=N%C3%A1dra%C5%BE%C3%AD%20Veleslav%C3%ADn%2C%20Praha" target="_blank" rel="noopener">Nádraží Veleslavín</a> → trolebús 59 hasta T2, unos 40–50 min. Billete de 90 min (46 CZK, unos 1,90 €) en la app PID Lítačka. Activadlo un minuto antes de subir. El Airport Express sale de Hlavní nádraží, 200 CZK por persona, y no vale el billete PID. Con maletas, Bolt o Uber sigue siendo lo más cómodo.</p>
         </div>
       </article>
     </section>
@@ -565,8 +619,8 @@
         <div class="res-row">
           <img src="assets/porks.png" alt="" width="32" height="32">
           <div>
-            <p><strong><a class="map" href="https://www.google.com/maps/search/?api=1&query=Pork%27s%20Mosteck%C3%A1%2C%20Mosteck%C3%A1%2016%2C%20Praha" target="_blank" rel="noopener">Pork's Mostecká</a></strong> · lunes 30/11, 14:00, 2 pax, a nombre de Álvaro</p>
-            <p class="small"><span class="tag warn">Sin confirmación vista</span> · Pedida por correo el 28/11, sin referencia. Comprobarlo con Nuria antes de reservar otra vez. <a href="https://porks.choiceqr.com/booking">ChoiceQR</a></p>
+            <p><strong><a class="map" href="https://www.google.com/maps/search/?api=1&query=Pork%27s%20Vodi%C4%8Dkova%2C%20Vodi%C4%8Dkova%2017%2C%20Praha%201" target="_blank" rel="noopener">Pork's Vodičkova</a></strong> · lunes 30/11, 14:00, 2 pax, a nombre de Álvaro Tomás García</p>
+            <p class="small"><span class="tag ok">Confirmada</span> por email. <a class="map" href="https://www.google.com/maps/search/?api=1&query=Pork%27s%20Vodi%C4%8Dkova%2C%20Vodi%C4%8Dkova%2017%2C%20Praha%201" target="_blank" rel="noopener">Vodičkova 17, Praha 1</a>. Contacto: Vladimír Buřič · <a href="tel:+420775151518">+420 775 151 518</a> · <a href="mailto:vodickova@porks.cz">vodickova@porks.cz</a>.</p>
           </div>
         </div>
         <div class="res-row">
@@ -641,8 +695,8 @@
         <div><strong>Torres de Praga (tours)</strong><span>+420 775 545 209</span></div>
         <span class="btn">Llamar</span>
       </a>
-      <a class="call" href="tel:+420725181828">
-        <div><strong>Pork's Mostecká</strong><span>+420 725 181 828</span></div>
+      <a class="call" href="tel:+420775151518">
+        <div><strong>Pork's Vodičkova</strong><span>+420 775 151 518</span></div>
         <span class="btn">Llamar</span>
       </a>
       <a class="call" href="tel:+420736152891">
@@ -665,8 +719,8 @@
           <li data-id="billete"><input type="checkbox" id="t4"> <label for="t4">Buscar la reserva de los vuelos (quién la emitió, tarifa y equipaje, pases de embarque) en el correo de Nuria o en <a href="https://www.smartwings.com/en/">My bookings</a>.</label></li>
           <li data-id="equipaje"><input type="checkbox" id="t5"> <label for="t5">Confirmar el equipaje en My bookings antes de ir al aeropuerto.</label></li>
           <li data-id="seguro"><input type="checkbox" id="t6"> <label for="t6">Confirmar si hay seguro de viaje (no aparece en el correo personal de Álvaro) o contratarlo.</label></li>
-          <li data-id="porks"><input type="checkbox" id="t7"> <label for="t7">Confirmar con Nuria la mesa de Pork's del lunes 14:00. No hacer una segunda reserva hasta entonces.</label></li>
-          <li data-id="pid"><input type="checkbox" id="t8"> <label for="t8">Lunes por la mañana: comprar y activar el bono de 72 h en PID Lítačka (340 CZK por persona), 60 s antes del metro.</label></li>
+          <li data-id="porks" class="done"><input type="checkbox" id="t7" checked disabled> <label for="t7">Pork's Vodičkova confirmado (lunes 14:00, a nombre de Álvaro Tomás García).</label></li>
+          <li data-id="pid"><input type="checkbox" id="t8"> <label for="t8">Comprar billetes de 90 min (46 CZK, unos 1,90 €) en la app PID Lítačka cuando los necesitéis, y activarlos un minuto antes de subir.</label></li>
           <li data-id="checkin-vuelta"><input type="checkbox" id="t9"> <label for="t9">Miércoles: check-in de la vuelta en Smartwings (abre 03:55, cierra el jueves 08:55).</label></li>
           <li data-id="bolt"><input type="checkbox" id="t10"> <label for="t10">Jueves 7:30: pedir Bolt o Uber al aeropuerto (precio en la app; no reservar aún).</label></li>
           <li data-id="parking" class="done"><input type="checkbox" id="t11" checked disabled> <label for="t11">Parking P2 T2 pagado (28/11).</label></li>
@@ -687,13 +741,14 @@
         <p class="small">Cambio de referencia (27/11/2026): 1 € = 24,435 CZK.</p>
 
         <h3><img src="assets/pid.png" alt="" width="18" height="18" style="display:inline;vertical-align:-3px;margin-right:.25rem"> Transporte</h3>
-        <p><strong>Bono de 72 h</strong> en la app PID Lítačka: 340 CZK por persona (~13,90 €). Activarlo el <strong>lunes por la mañana</strong>, al menos 60 s antes de entrar al metro. Cubre lun–mié. El jueves no hace falta si vais en Bolt.</p>
-        <p>En la app: Tickets → Buy ticket (Praha) → 72 hours → pagar en la app → activar → mostrar el QR al revisor.</p>
-        <p>También en máquinas, infocentros DPP (T1/T2) o en la recepción del hotel (papel, 350 CZK; picar una sola vez; volver a picar lo anula).</p>
-        <p>El domingo por la noche: billete suelto de 90 min, 46 CZK en la app (50 en papel).</p>
-        <p>El bono vale en metro, tranvía, bus, trolebús 59 y trenes PID en Praga. <strong>No vale en el Airport Express</strong>.</p>
+        <p>Comprad billetes de 90 min (46 CZK, unos 1,90 €) en la app PID Lítačka cuando los necesitéis.</p>
+        <p>Por ejemplo, el tranvía al castillo el martes.</p>
+        <p>Activadlos un minuto antes de subir y mostrad el QR al revisor.</p>
+        <p>En la app: Tickets → Buy ticket (Praha) → 90 minutes → pagar en la app → activar.</p>
+        <p>También en máquinas, infocentros DPP (T1/T2) o en la recepción del hotel (papel, 50 CZK; picar una sola vez; volver a picar lo anula).</p>
+        <p>Valen en metro, tranvía, bus, trolebús 59 y trenes PID en Praga. <strong>No valen en el Airport Express</strong>.</p>
         <p>Sin billete válido, la multa es 2.000 CZK (1.200 si se paga al momento).</p>
-        <p>El pago contactless en el vehículo es más caro y no vende el de 72 h.</p>
+        <p>El pago contactless en el vehículo es más caro (precio de papel, 50 CZK).</p>
 
         <h3>Comida y ritmo</h3>
         <p>Nuria está embarazada: klobása y oštiepok muy calientes; horký mošt en vez de svařák. Ir con calma, buscar asientos y cafés calientes, y tener cuidado con el hielo en el castillo y el puente.</p>
@@ -735,18 +790,104 @@
   <script>
     (function () {
       const tz = "Europe/Prague";
+      const dayIds = { "2026-11-29": "d29", "2026-11-30": "d30", "2026-12-01": "d1", "2026-12-02": "d2", "2026-12-03": "d3" };
+
+      function pragueDay(date) {
+        return new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
+      }
+
+      function setActiveDay(id) {
+        document.querySelectorAll("nav.days-nav a").forEach(function (a) {
+          const on = a.getAttribute("href") === "#" + id;
+          a.classList.toggle("is-active", on);
+          if (on) a.setAttribute("aria-current", "true");
+          else a.removeAttribute("aria-current");
+        });
+      }
+
+      function navHeight() {
+        const nav = document.querySelector("nav.days-nav");
+        return nav ? nav.getBoundingClientRect().height : 0;
+      }
+
+      function syncNavHeight() {
+        document.documentElement.style.setProperty("--days-nav-h", navHeight() + "px");
+      }
+
+      function revealNavButton(btn) {
+        const inner = document.querySelector("nav.days-nav .inner");
+        if (!btn || !inner) return;
+        const left = btn.offsetLeft;
+        const right = left + btn.offsetWidth;
+        if (left < inner.scrollLeft) inner.scrollLeft = Math.max(0, left - 8);
+        else if (right > inner.scrollLeft + inner.clientWidth) {
+          inner.scrollLeft = right - inner.clientWidth + 8;
+        }
+      }
+
+      function scrollToDay(id, behavior) {
+        const section = document.getElementById(id);
+        if (!section) return;
+        const top = section.getBoundingClientRect().top + window.pageYOffset - navHeight() - 4;
+        window.scrollTo({ top: Math.max(0, top), behavior: behavior || "auto" });
+        const btn = document.querySelector('nav.days-nav a[href="#' + id + '"]');
+        revealNavButton(btn);
+      }
+
+      syncNavHeight();
+
       const now = new Date();
-      const day = new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+      const day = pragueDay(now);
       let key = day;
       if (day < "2026-11-29") key = "pre";
       if (day > "2026-12-03") key = "post";
       document.querySelectorAll(".hoy-card").forEach(function (el) {
         el.hidden = el.getAttribute("data-day") !== key;
       });
-      const map = { "2026-11-29": "d29", "2026-11-30": "d30", "2026-12-01": "d1", "2026-12-02": "d2", "2026-12-03": "d3" };
-      if (map[day]) {
-        const section = document.getElementById(map[day]);
+
+      const todayId = dayIds[day] || null;
+      if (todayId) {
+        const section = document.getElementById(todayId);
         if (section) section.classList.add("is-today");
+      }
+
+      const hash = (window.location.hash || "").replace(/^#/, "");
+      if (!hash && todayId) {
+        const htmlEl = document.documentElement;
+        const prev = htmlEl.style.scrollBehavior;
+        htmlEl.style.scrollBehavior = "auto";
+        scrollToDay(todayId, "auto");
+        htmlEl.style.scrollBehavior = prev;
+        setActiveDay(todayId);
+      } else if (hash && Object.keys(dayIds).some(function (d) { return dayIds[d] === hash; })) {
+        setActiveDay(hash);
+      } else if (todayId) {
+        setActiveDay(todayId);
+      }
+
+      document.querySelectorAll("nav.days-nav a").forEach(function (a) {
+        a.addEventListener("click", function (ev) {
+          const id = (a.getAttribute("href") || "").replace(/^#/, "");
+          ev.preventDefault();
+          setActiveDay(id);
+          scrollToDay(id, "smooth");
+          if (history.replaceState) history.replaceState(null, "", "#" + id);
+          else location.hash = id;
+        });
+      });
+
+      const daySections = document.querySelectorAll("article.day");
+      if ("IntersectionObserver" in window && daySections.length) {
+        const ratios = {};
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { ratios[e.target.id] = e.intersectionRatio; });
+          let bestId = null, best = 0;
+          Object.keys(ratios).forEach(function (id) {
+            if (ratios[id] > best) { best = ratios[id]; bestId = id; }
+          });
+          if (bestId && best > 0) setActiveDay(bestId);
+        }, { rootMargin: "-15% 0px -55% 0px", threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] });
+        daySections.forEach(function (el) { io.observe(el); });
       }
 
       document.querySelectorAll("button.copy").forEach(function (btn) {
