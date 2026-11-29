@@ -346,6 +346,46 @@
       color: #fffaf3;
       border-color: var(--wine-deep);
     }
+    .checo-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
+    }
+    table.phrase {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    table.phrase th,
+    table.phrase td {
+      padding: .45rem .35rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+      overflow-wrap: break-word;
+      font-size: .9rem;
+    }
+    table.phrase th {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--wine-deep);
+      background: var(--paper-2);
+    }
+    table.phrase th:nth-child(1),
+    table.phrase td:nth-child(1) { width: 32%; }
+    table.phrase th:nth-child(2),
+    table.phrase td:nth-child(2) { width: 36%; }
+    table.phrase th:nth-child(3),
+    table.phrase td:nth-child(3) { width: 32%; }
+    table.phrase td:nth-child(2) { font-weight: 700; }
+    table.phrase td:nth-child(3) {
+      color: var(--muted);
+      font-style: italic;
+    }
+    table.phrase tr:last-child td { border-bottom: 0; }
+    #checo { scroll-margin-top: calc(var(--days-nav-h) + var(--safe-t) + .25rem); }
   </style>
 </head>
 <body>
@@ -356,6 +396,7 @@
       <a href="#d1">Mar 1</a>
       <a href="#d2">Mié 2</a>
       <a href="#d3">Jue 3</a>
+      <a href="#checo">🗣️ Checo</a>
     </div>
   </nav>
   <header class="hero">
@@ -613,6 +654,49 @@
           <p class="small">Los mercadillos de Navidad abren todos los días: Náměstí Míru 10:00–20:00, Náměstí Republiky 10:00–21:00, Plaza de Wenceslao y Ciudad Vieja 10:00–22:00. <a href="#mercadillos">Detalle, ruta y mapas →</a></p>
         </div>
       </article>
+    </section>
+
+    <section class="block" id="checo">
+      <h2>Chuleta de checo</h2>
+      <div class="card">
+        <div class="checo-scroll">
+          <table class="phrase">
+            <thead>
+              <tr>
+                <th scope="col">Español</th>
+                <th scope="col">Checo</th>
+                <th scope="col">Cómo se pronuncia</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Hola</td><td>Dobrý den (formal) / Ahoj (informal)</td><td>dó-brii den / á-hoi</td></tr>
+              <tr><td>Adiós</td><td>Na shledanou</td><td>na sjle-da-nou</td></tr>
+              <tr><td>Gracias</td><td>Děkuji</td><td>dié-ku-yi</td></tr>
+              <tr><td>Muchas gracias</td><td>Děkuji moc</td><td>dié-ku-yi mots</td></tr>
+              <tr><td>Por favor / De nada</td><td>Prosím</td><td>pró-siim</td></tr>
+              <tr><td>Sí / No</td><td>Ano / Ne</td><td>á-no / ne</td></tr>
+              <tr><td>Perdón (para pasar o disculparse)</td><td>Promiňte</td><td>pró-miñ-te</td></tr>
+              <tr><td>No hablo checo</td><td>Nemluvím česky</td><td>né-mlu-viim ches-ki</td></tr>
+              <tr><td>¿Habla inglés?</td><td>Mluvíte anglicky?</td><td>mlu-vii-te án-glits-ki</td></tr>
+              <tr><td>La cuenta, por favor</td><td>Zaplatím, prosím</td><td>zá-pla-tiim pró-siim</td></tr>
+              <tr><td>¿Puedo pagar con tarjeta?</td><td>Můžu platit kartou?</td><td>múu-zhu plá-tit kar-tou</td></tr>
+              <tr><td>Una cerveza / Dos cervezas</td><td>Jedno pivo / Dvě piva</td><td>yed-no pí-vo / dvie pí-va</td></tr>
+              <tr><td>Agua sin gas</td><td>Neperlivá voda</td><td>né-per-li-vaa vó-da</td></tr>
+              <tr><td>Sin alcohol</td><td>Nealkoholické</td><td>né-al-ko-ho-lits-ké</td></tr>
+              <tr><td>¡Salud! (brindis)</td><td>Na zdraví!</td><td>na zdrá-vii</td></tr>
+              <tr><td>Qué aproveche</td><td>Dobrou chuť</td><td>dó-brou juty</td></tr>
+              <tr><td>¿Dónde está el baño?</td><td>Kde je toaleta?</td><td>gde ye tó-a-le-ta</td></tr>
+              <tr><td>Hombres / Mujeres</td><td>Muži / Ženy</td><td>mú-zhi / zhé-ni</td></tr>
+              <tr><td>¿Cuánto cuesta?</td><td>Kolik to stojí?</td><td>kó-lik to stó-yii</td></tr>
+              <tr><td>Entrada / Salida</td><td>Vchod / Východ</td><td>fjod / vii-jod</td></tr>
+              <tr><td>Abierto / Cerrado</td><td>Otevřeno / Zavřeno</td><td>ó-te-vrzhe-no / zá-vrzhe-no</td></tr>
+              <tr><td>Ayuda</td><td>Pomoc!</td><td>pó-mots</td></tr>
+              <tr><td>Está embarazada</td><td>Je těhotná</td><td>ye tié-hot-naa</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">En checo el acento cae siempre en la primera sílaba, y la «ř» suena parecida a «rzh».</p>
+      </div>
     </section>
 
     <section class="block" id="reservas">
