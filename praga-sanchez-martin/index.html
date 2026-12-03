@@ -386,7 +386,7 @@
     }
     table.phrase tr:last-child td { border-bottom: 0; }
     #pendientes { scroll-margin-top: calc(var(--days-nav-h) + var(--safe-t) + .25rem); }
-    #recomendaciones, #telefonos, #practico, #danzante, #apartamento { scroll-margin-top: calc(var(--days-nav-h) + var(--safe-t) + .25rem); }
+    #recomendaciones, #telefonos, #practico, #danzante, #apartamento, #vuelos, #transporte { scroll-margin-top: calc(var(--days-nav-h) + var(--safe-t) + .25rem); }
     #checo { scroll-margin-top: calc(var(--days-nav-h) + var(--safe-t) + .25rem); }
   </style>
 </head>
@@ -400,6 +400,7 @@
       <a href="#d22">Mar 22</a>
       <a href="#d23">Mié 23</a>
       <a href="#d24">Jue 24</a>
+      <a href="#vuelos">✈️ Vuelos</a>
       <a href="#transporte">🚇 Transporte</a>
       <a href="#checo">🗣️ Checo</a>
       <a href="#recomendaciones">⭐ Recomendaciones</a>
@@ -415,6 +416,7 @@
       <div class="chips">
         <span class="chip">Plaza de la Ciudad Vieja</span>
         <span class="chip">20–24 dic</span>
+        <span class="chip">4 personas</span>
         <span class="chip">4 noches</span>
       </div>
     </div>
@@ -425,18 +427,19 @@
       <h2>Hoy</h2>
       <article class="card hoy-card" data-day="pre">
         <p><span class="tag warn">Antes de viajar</span></p>
-        <p>Fechas: <strong>20–24 de diciembre de 2026</strong>. Aún no están los vuelos: en cuanto los tengáis, actualizamos traslados y os decimos si os conviene la opción A o la B del billete de 72 h.</p>
-        <p>Instalad ya <a href="https://app.pidlitacka.cz/">PID Lítačka</a> y <a href="https://bolt.eu/">Bolt</a>. El registro del apartamento no es en el piso: es en <a class="map" href="https://www.google.com/maps/search/?api=1&query=Masn%C3%A1+20%2C+Praha+1" target="_blank" rel="noopener">Masná 20</a>. <a href="#pendientes">Checklist →</a></p>
+        <p>Fechas: <strong>20–24 de diciembre de 2026</strong>, 4 personas. Ryanair, loc. <strong>UTDESR</strong>.</p>
+        <p>El check-in online gratuito de la ida abre el <strong>19/12 a las 10:05</strong>. Hacedlo online y llevad la tarjeta de embarque en el móvil: en el aeropuerto Ryanair cobra por facturar. <a href="https://www.ryanair.com/es/es/check-in">Check-in Ryanair</a>.</p>
+        <p>Instalad ya <a href="https://app.pidlitacka.cz/">PID Lítačka</a> y <a href="https://bolt.eu/">Bolt</a>. El registro del apartamento no es en el piso: es en <a class="map" href="https://www.google.com/maps/search/?api=1&query=Masn%C3%A1+20%2C+Praha+1" target="_blank" rel="noopener">Masná 20</a>. Para el transporte, usad la <a href="#transporte">opción B</a>. <a href="#pendientes">Checklist →</a></p>
       </article>
       <article class="card hoy-card" data-day="2026-12-20" hidden>
         <p><span class="tag">Domingo 20 · llegada</span></p>
-        <p>Primero el registro en <a class="map" href="https://www.google.com/maps/search/?api=1&query=Masn%C3%A1+20%2C+Praha+1" target="_blank" rel="noopener">Masná 20</a> (la agencia os envía las instrucciones; no se hace en el piso). Check-in a partir de las 15:00. Si llegáis después de las 22:00, hay que avisarlo.</p>
-        <p>Estáis en la <a class="map" href="https://www.google.com/maps/search/?api=1&query=Starom%C4%9Bstsk%C3%A9%20n%C3%A1m%C4%9Bst%C3%AD%2C%20Praha" target="_blank" rel="noopener">Plaza de la Ciudad Vieja</a>: mercadillo, Reloj Astronómico e iglesia de Týn.</p>
+        <p>Aterrizaje a las <strong>13:05</strong> (FR2766). Al centro en trolebús 59 + metro A, o en Bolt (los 4 cabéis en uno normal). Objetivo: estar en <a class="map" href="https://www.google.com/maps/search/?api=1&query=Masn%C3%A1+20%2C+Praha+1" target="_blank" rel="noopener">Masná 20</a> o en el piso hacia las <strong>14:30</strong>.</p>
+        <p>El check-in del apartamento es a partir de las 15:00: podéis dejar las maletas o tomar algo antes. El registro no se hace en el piso, es en Masná 20. Luego, mercadillo, Reloj Astronómico e iglesia de Týn, en la misma plaza.</p>
         <p><a href="#d20">Ver el día completo →</a></p>
       </article>
       <article class="card hoy-card" data-day="2026-12-21" hidden>
         <p><span class="tag">Lunes 21</span></p>
-        <p>Puente Carlos, Malá Strana y Kampa, andando desde casa (~10 min al puente). Por la tarde, Barrio Judío (8 min). No cojáis tours en la torre del Reloj ni en Petřín.</p>
+        <p>Por la mañana, <strong>antes de las 7:30</strong>, activad el billete de 72 h en PID Lítačka (uno por persona). Luego, Puente Carlos, Malá Strana y Kampa, andando desde casa (~10 min al puente). Por la tarde, Barrio Judío (8 min). No cojáis tours en la torre del Reloj ni en Petřín.</p>
         <p><a href="#d21">Ver el día completo →</a></p>
       </article>
       <article class="card hoy-card" data-day="2026-12-22" hidden>
@@ -446,12 +449,13 @@
       </article>
       <article class="card hoy-card" data-day="2026-12-23" hidden>
         <p><span class="tag">Miércoles 23</span></p>
+        <p>El check-in online gratuito de la vuelta abre hoy a las <strong>10:10</strong>. Hacedlo y guardad la tarjeta de embarque en el móvil.</p>
         <p><strong>Imprescindible:</strong> subir a la terraza de la <a class="map" href="https://www.google.com/maps/search/?api=1&query=Tan%C4%8D%C3%ADc%C3%AD+d%C5%AFm+Jir%C3%A1skovo+n%C3%A1m%C4%9Bst%C3%AD+Praha" target="_blank" rel="noopener">Casa Danzante</a> (Glass Bar, 10:00–22:00). Por la tarde, recomendaciones (tiro en Dlouhá, cerveza, mercadillos).</p>
         <p><a href="#d23">Ver el día completo →</a></p>
       </article>
       <article class="card hoy-card" data-day="2026-12-24" hidden>
         <p><span class="tag warn">Jueves 24 · Nochebuena</span></p>
-        <p>Check-out del apartamento <strong>antes de las 10:00</strong>. Muchos sitios cierran antes de lo habitual. El traslado al aeropuerto depende de la hora del vuelo (aún por confirmar).</p>
+        <p>Salid hacia el aeropuerto hacia las <strong>7:30</strong> (el vuelo FR3613 es a las 10:10; hay que estar 2 h antes). En Bolt son unos 30 min; el transporte público tarda más. El check-out oficial es a las 10:00, pero no da tiempo: desayuno o nada, y salida pronto.</p>
         <p><a href="#d24">Ver el día completo →</a></p>
       </article>
       <article class="card hoy-card" data-day="post" hidden>
@@ -465,7 +469,7 @@
       <div class="card">
         <p><strong>Old Town Square Apartment 3*</strong> · 2 habitaciones · solo alojamiento (sin desayuno).</p>
         <p>En la <a class="map" href="https://www.google.com/maps/search/?api=1&query=Starom%C4%9Bstsk%C3%A9%20n%C3%A1m%C4%9Bst%C3%AD%2C%20Praha" target="_blank" rel="noopener">Plaza de la Ciudad Vieja</a> (Staroměstské náměstí), Praha 1.</p>
-        <p>Entrada: 15:00–23:30 · Salida: antes de las 10:00. Recepción de la agencia: 08:00–22:00.</p>
+        <p>Entrada: 15:00–23:30 · Salida: antes de las 10:00 (el jueves 24 hay que salir hacia las 7:30 para el vuelo). Recepción de la agencia: 08:00–22:00.</p>
         <p><strong>El registro no se hace en el piso.</strong> Es en <a class="map" href="https://www.google.com/maps/search/?api=1&query=Masn%C3%A1+20%2C+110+00+Praha+1" target="_blank" rel="noopener">Masná 20, Praha 1, 110 00</a>, a unos 4 min andando de la plaza. La agencia os envía las instrucciones de entrada. Id ahí primero, antes de subir al apartamento.</p>
         <p>Si llegáis después de las 22:00, hay que avisarlo con antelación. Entre las 23:30 y las 08:00 puede haber suplemento.</p>
         <p class="small">Metro más cercano: <a class="map" href="https://www.google.com/maps/search/?api=1&query=metro%20Starom%C4%9Bstsk%C3%A1%2C%20Praha" target="_blank" rel="noopener">Staroměstská</a> (línea A), a unos 5 min andando.</p>
@@ -504,10 +508,11 @@
         <p>Funicular suelto, si no lleváis el de 24 h o 72 h: 90 CZK en la app / 100 CZK en papel.</p>
         <p class="small">Mayores de 60–65 años tienen tarifa reducida en 30 min, 90 min y 24 h (la de 72 h no tiene descuento). El pago contactless dentro del vehículo sale al precio de papel, más caro.</p>
 
-        <h3>¿72 h al llegar, o al día siguiente?</h3>
-        <p>La mejor opción depende de <strong>a qué hora aterricéis</strong>. Cuando sepamos el vuelo, os recomendaremos una. Mientras tanto, las dos quedan así:</p>
-        <p><strong>Opción A.</strong> Al llegar, comprad y activad ya el billete de <strong>72 h</strong> (340 CZK en la app). Cubre el trayecto del aeropuerto al centro, el resto de ese día, los dos siguientes y el funicular. Compensa si llegáis a mediodía o por la tarde y vais a moveros en transporte ese mismo día.</p>
-        <p><strong>Opción B.</strong> Al llegar, un billete <strong>básico de 90 min</strong> (46 CZK) para ir del aeropuerto al centro (o uno de 30 min si el trayecto es muy corto). Al día siguiente activáis el de <strong>72 h</strong>. Compensa si llegáis por la noche y casi no usaréis transporte ese día, para no gastar el primer día de las 72 h.</p>
+        <h3>Qué billete os conviene (opción B)</h3>
+        <p>Sois 4: un billete por persona. Os recomendamos la <strong>opción B</strong>.</p>
+        <p><span class="tag ok">Recomendada</span> <strong>Opción B.</strong> El domingo, para ir del aeropuerto al centro, comprad un billete de <strong>90 min</strong> cada uno (46 CZK en la app). El trayecto suele durar unos 45 min, así que el de 90 min va holgado; el de 30 min se quedaría corto si hay cualquier retraso.</p>
+        <p>El <strong>lunes por la mañana, al empezar el día y antes de las 7:30</strong>, activad el billete de <strong>72 h</strong> (340 CZK en la app, uno por persona). Así dura hasta el <strong>jueves a las 7:30</strong> y os cubre el funicular, el metro y el trayecto al aeropuerto, siempre que empecéis a viajar <strong>antes de que caduque</strong>. Si salís hacia las 7:30, encaja. Si lo activáis el lunes más tarde de las 7:30, el jueves por la mañana puede haberse caducado: en ese caso, comprad un billete sencillo o id en Bolt.</p>
+        <p><strong>Opción A</strong> (menos conveniente en este viaje). Sería comprar y activar el de 72 h ya el domingo, al aterrizar (~13:05). Caducaría el miércoles a esa misma hora y el jueves por la mañana no os valdría para ir al aeropuerto. Por eso es mejor la B.</p>
 
         <h3>Billete de papel</h3>
         <p>Se compra en máquinas, en los infocentros DPP de la T1 y la T2, o a veces en recepción. <strong>Hay que picar (validar) una sola vez</strong> al empezar a usarlo. Si lo picáis otra vez, se anula. Un billete por persona.</p>
@@ -518,10 +523,10 @@
         <p>Sin billete válido, la multa es 2.000 CZK (1.200 si se paga al momento).</p>
 
         <h3>Del aeropuerto al apartamento</h3>
-        <p>Llegada habitual: <a class="map" href="https://www.google.com/maps/search/?api=1&query=Prague%20Airport%20Terminal%202" target="_blank" rel="noopener">Terminal 2</a> (Schengen).</p>
-        <p><strong>Lo más cómodo, con maletas:</strong> <a href="https://bolt.eu/">Bolt</a> o Uber, unos 25–30 min hasta la Plaza de la Ciudad Vieja. Recogida en las zonas <strong>P1 / P2 / PB EXPRESS</strong>, no en la puerta de la terminal. No aceptéis taxis que os aborden dentro.</p>
+        <p>Llegáis el domingo 20 a las 13:05 a la <a class="map" href="https://www.google.com/maps/search/?api=1&query=Prague%20Airport%20Terminal%202" target="_blank" rel="noopener">Terminal 2</a> (Schengen; confirmad la terminal en la tarjeta de embarque).</p>
+        <p><strong>Lo más cómodo, con maletas:</strong> <a href="https://bolt.eu/">Bolt</a> o Uber, unos 25–30 min hasta la Plaza de la Ciudad Vieja. Los 4 cabéis en un Bolt normal. Recogida en las zonas <strong>P1 / P2 / PB EXPRESS</strong>, no en la puerta de la terminal. No aceptéis taxis que os aborden dentro.</p>
         <p><a href="https://apps.apple.com/app/bolt-fast-affordable-rides/id675033630">Bolt en App Store</a> · <a href="https://play.google.com/store/apps/details?id=ee.mtakso.client">Bolt en Google Play</a></p>
-        <p><strong>En transporte público:</strong> trolebús <strong>59</strong> desde la T2 hasta <a class="map" href="https://www.google.com/maps/search/?api=1&query=N%C3%A1dra%C5%BE%C3%AD%20Veleslav%C3%ADn%2C%20Praha" target="_blank" rel="noopener">Nádraží Veleslavín</a> y metro A hasta <a class="map" href="https://www.google.com/maps/search/?api=1&query=metro%20Starom%C4%9Bstsk%C3%A1%2C%20Praha" target="_blank" rel="noopener">Staroměstská</a>. Luego 5 min andando al piso. Unos 45 min en total. Si no lleváis el de 72 h, usad uno de 90 min.</p>
+        <p><strong>En transporte público:</strong> trolebús <strong>59</strong> desde la T2 hasta <a class="map" href="https://www.google.com/maps/search/?api=1&query=N%C3%A1dra%C5%BE%C3%AD%20Veleslav%C3%ADn%2C%20Praha" target="_blank" rel="noopener">Nádraží Veleslavín</a> y metro A hasta <a class="map" href="https://www.google.com/maps/search/?api=1&query=metro%20Starom%C4%9Bstsk%C3%A1%2C%20Praha" target="_blank" rel="noopener">Staroměstská</a>. Luego 5 min andando al piso. Unos 45 min en total. El domingo usad un billete de 90 min por persona (opción B).</p>
       </div>
     </section>
 
@@ -536,10 +541,10 @@
           </div>
         </div>
         <div class="day-body">
-          <p class="small">Aún no hay hora de vuelo. En cuanto la tengamos, encajamos el traslado y os decimos si os conviene la opción A o la B del transporte.</p>
+          <p class="small">Vuelo FR2766, Madrid 10:05 → Praga 13:05. Objetivo: estar en Masná 20 o en el piso hacia las 14:30. El domingo, billete de 90 min cada uno (<a href="#transporte">opción B</a>).</p>
           <ol class="tl">
-            <li><time>Aeropuerto</time><div>De la <a class="map" href="https://www.google.com/maps/search/?api=1&query=Prague%20Airport%20Terminal%202" target="_blank" rel="noopener">Terminal 2</a> al centro: Bolt o Uber (25–30 min; recogida en P1/P2/PB EXPRESS) o trolebús 59 + metro A hasta <a class="map" href="https://www.google.com/maps/search/?api=1&query=metro%20Starom%C4%9Bstsk%C3%A1%2C%20Praha" target="_blank" rel="noopener">Staroměstská</a> (unos 45 min). <a href="#transporte">Detalle del billete →</a></div></li>
-            <li><time>Antes del piso</time><div>Registro en <a class="map" href="https://www.google.com/maps/search/?api=1&query=Masn%C3%A1+20%2C+110+00+Praha+1" target="_blank" rel="noopener">Masná 20, Praha 1</a> (4 min andando de la plaza). La agencia os manda las instrucciones de entrada. No se registra en el apartamento. Check-in 15:00–23:30; si llegáis después de las 22:00, avisad.</div></li>
+            <li><time>13:05</time><div>Llegada a la <a class="map" href="https://www.google.com/maps/search/?api=1&query=Prague%20Airport%20Terminal%202" target="_blank" rel="noopener">Terminal 2</a>. Al centro: trolebús 59 hasta <a class="map" href="https://www.google.com/maps/search/?api=1&query=N%C3%A1dra%C5%BE%C3%AD%20Veleslav%C3%ADn%2C%20Praha" target="_blank" rel="noopener">Nádraží Veleslavín</a> y metro A hasta <a class="map" href="https://www.google.com/maps/search/?api=1&query=metro%20Starom%C4%9Bstsk%C3%A1%2C%20Praha" target="_blank" rel="noopener">Staroměstská</a> (unos 45 min; billete de 90 min por persona), o Bolt/Uber (25–30 min; los 4 cabéis en uno normal; recogida en P1/P2/PB EXPRESS, no en la puerta).</div></li>
+            <li><time>~14:30</time><div>Registro en <a class="map" href="https://www.google.com/maps/search/?api=1&query=Masn%C3%A1+20%2C+110+00+Praha+1" target="_blank" rel="noopener">Masná 20, Praha 1</a> (4 min andando de la plaza). La agencia os manda las instrucciones de entrada. No se registra en el apartamento. El check-in del piso es a partir de las 15:00: si llegáis un poco antes, podéis dejar las maletas o tomar algo y entrar a las 15:00.</div></li>
             <li><time>Atardecer / noche</time><div>Estáis en la <a class="map" href="https://www.google.com/maps/search/?api=1&query=Starom%C4%9Bstsk%C3%A9%20n%C3%A1m%C4%9Bst%C3%AD%2C%20Praha" target="_blank" rel="noopener">Plaza de la Ciudad Vieja</a>: mercadillo de Navidad (10:00–22:00, hasta el 6/1), <a class="map" href="https://www.google.com/maps/search/?api=1&query=Reloj%20Astron%C3%B3mico%2C%20Starom%C4%9Bstsk%C3%A9%20n%C3%A1m%C4%9Bst%C3%AD%2C%20Praha" target="_blank" rel="noopener">Reloj Astronómico</a> e iglesia de <a class="map" href="https://www.google.com/maps/search/?api=1&query=Iglesia%20de%20T%C3%BDn%2C%20Starom%C4%9Bstsk%C3%A9%20n%C3%A1m%C4%9Bst%C3%AD%2C%20Praha" target="_blank" rel="noopener">Týn</a>. No cojáis los tours que se venden junto a la torre del Reloj.</div></li>
             <li><time>Cena</time><div>Puestos del mercado, o <a class="map" href="https://www.google.com/maps/search/?api=1&query=Lok%C3%A1l%20Dlouh%C3%A1%2C%20Praha" target="_blank" rel="noopener">Lokál Dlouhá</a> (a 5 min). Alternativa: <a class="map" href="https://www.google.com/maps/search/?api=1&query=Lok%C3%A1l%20Hamburk%2C%20Praha" target="_blank" rel="noopener">Lokál Hamburk</a>.</div></li>
           </ol>
@@ -562,6 +567,7 @@
         </div>
         <div class="day-body">
           <ol class="tl">
+            <li><time>Antes de las 7:30</time><div>Activad en la app PID Lítačka el billete de <strong>72 h</strong> (uno por persona). Si lo activáis antes de las 7:30, os dura hasta el jueves a las 7:30 y os puede cubrir el trayecto al aeropuerto. <a href="#transporte">Cómo y por qué →</a></div></li>
             <li><time>Mañana</time><div>Salid andando de casa hacia el <a class="map" href="https://www.google.com/maps/search/?api=1&query=Puente%20Carlos%2C%20Praha" target="_blank" rel="noopener">Puente Carlos</a> (unos 10 min). Cuidado con el hielo en las losas. Seguid a <a class="map" href="https://www.google.com/maps/search/?api=1&query=Kampa%2C%20Praha" target="_blank" rel="noopener">Kampa</a>, <a class="map" href="https://www.google.com/maps/search/?api=1&query=Mal%C3%A1%20Strana%2C%20Praha" target="_blank" rel="noopener">Malá Strana</a> y, si os apetece, el <a class="map" href="https://www.google.com/maps/search/?api=1&query=Klementinum%2C%20Praha" target="_blank" rel="noopener">Klementinum</a> al volver.</div></li>
             <li><time>Comida</time><div>Recomendación: <a class="map" href="https://www.google.com/maps/search/?api=1&query=Pork%27s%20Vodi%C4%8Dkova%2C%20Vodi%C4%8Dkova%2017%2C%20Praha%201" target="_blank" rel="noopener">Pork's Vodičkova</a> (Vodičkova 17), a unos 12 min del piso. Conviene reservar: <a href="mailto:vodickova@porks.cz">vodickova@porks.cz</a> · <a href="tel:+420775151518">+420 775 151 518</a>.</div></li>
             <li><time>Tarde</time><div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Barrio%20Jud%C3%ADo%20Josefov%2C%20Praha" target="_blank" rel="noopener">Barrio Judío (Josefov)</a>, a 8 min andando de casa, y vuelta a los mercadillos de la plaza.</div></li>
@@ -600,6 +606,7 @@
         </div>
         <div class="day-body">
           <ol class="tl">
+            <li><time>10:10</time><div>Abre el check-in online gratuito de la vuelta (FR3613). Hacedlo en <a href="https://www.ryanair.com/es/es/check-in">Ryanair</a> y guardad la tarjeta de embarque en el móvil; en el aeropuerto cobran si no está hecho.</div></li>
             <li><time>Mañana</time><div>Ciudad Nueva a ritmos tranquilos, o lo que os haya quedado pendiente de la plaza y Wenceslao. Si queréis una cerveza artesana: <a class="map" href="https://www.google.com/maps/search/?api=1&query=Beer+Point+Craft+Beer+Pub+Mezibransk%C3%A1+19+Praha" target="_blank" rel="noopener">Beer Point</a> (Mezibranská 19), 11:00–23:00, a unos 20 min andando o en metro.</div></li>
             <li><time>Tarde / atardecer</time><div><strong>Imprescindible:</strong> subid a la terraza de la <a class="map" href="https://www.google.com/maps/search/?api=1&query=Tan%C4%8D%C3%ADc%C3%AD+d%C5%AFm+Jir%C3%A1skovo+n%C3%A1m%C4%9Bst%C3%AD+6+Praha" target="_blank" rel="noopener">Casa Danzante</a>. 10:00–22:00, 150 CZK (75 CZK si pedís consumición). Unos 25 min andando desde casa, río abajo. <a href="#danzante">Detalle, mapa y reserva →</a></div></li>
             <li><time>Opcional</time><div>Tiro: <a class="map" href="https://www.google.com/maps/search/?api=1&query=Shooting+Range+Prague+Dlouh%C3%A1+6+Praha" target="_blank" rel="noopener">Shooting Range Prague</a>, Dlouhá 6, a 5 min del piso, abierto hasta las 22:00, tel. <a href="tel:+420773777477">+420 773 777 477</a>. Alternativa más completa, un poco más lejos: <a class="map" href="https://www.google.com/maps/search/?api=1&query=Prague+Armory+Kolbenova+438/7+Praha" target="_blank" rel="noopener">Prague Armory</a> (Kolbenova 438/7), metro B hasta Kolbenova, <a href="https://praguearmory.cz/reservation">reservar</a>, tel. <a href="tel:+420245501255">+420 245 501 255</a>.</div></li>
@@ -616,11 +623,13 @@
           </div>
         </div>
         <div class="day-body">
+          <p class="small">Vuelo FR3613, Praga 10:10 → Madrid 13:15. Hay que estar en el aeropuerto 2 h antes (hacia las 8:10). El check-out oficial es a las 10:00, pero no da tiempo: desayuno o nada, y salir hacia las 7:30.</p>
           <ol class="tl">
-            <li><time>10:00</time><div>Check-out del apartamento. Dejad el piso antes de las 10:00.</div></li>
-            <li><time>Al aeropuerto</time><div>Aún no hay hora de vuelo. Lo más cómodo con maletas: Bolt o Uber a la <a class="map" href="https://www.google.com/maps/search/?api=1&query=Prague%20Airport%20Terminal%202" target="_blank" rel="noopener">Terminal 2</a> (unos 30–40 min). Más barato: metro A desde <a class="map" href="https://www.google.com/maps/search/?api=1&query=metro%20Starom%C4%9Bstsk%C3%A1%2C%20Praha" target="_blank" rel="noopener">Staroměstská</a> hasta <a class="map" href="https://www.google.com/maps/search/?api=1&query=N%C3%A1dra%C5%BE%C3%AD%20Veleslav%C3%ADn%2C%20Praha" target="_blank" rel="noopener">Nádraží Veleslavín</a> y trolebús 59 hasta la T2, unos 40–50 min. El Airport Express no admite el billete PID y cuesta 200 CZK.</div></li>
+            <li><time>07:30</time><div>Salid del piso hacia la <a class="map" href="https://www.google.com/maps/search/?api=1&query=Prague%20Airport%20Terminal%202" target="_blank" rel="noopener">Terminal 2</a>. Lo más cómodo, con maletas: Bolt o Uber, unos 30 min (los 4 cabéis en uno normal; precio en la app al pedirlo). El transporte público tarda más (metro A desde <a class="map" href="https://www.google.com/maps/search/?api=1&query=metro%20Starom%C4%9Bstsk%C3%A1%2C%20Praha" target="_blank" rel="noopener">Staroměstská</a> hasta <a class="map" href="https://www.google.com/maps/search/?api=1&query=N%C3%A1dra%C5%BE%C3%AD%20Veleslav%C3%ADn%2C%20Praha" target="_blank" rel="noopener">Nádraží Veleslavín</a> y trolebús 59, unos 40–50 min): si vais así, salid un poco antes de las 7:30. El Airport Express no admite el billete PID y cuesta 200 CZK.</div></li>
+            <li><time>Billete</time><div>Si el lunes activasteis el de 72 h <strong>antes de las 7:30</strong>, os dura hasta las 7:30 de hoy y cubre el trayecto si empezáis a viajar antes de que caduque. Si no, un billete sencillo (90 min) o id en Bolt.</div></li>
+            <li><time>10:10</time><div>Vuelo FR3613, Praga → Madrid 13:15, reserva UTDESR. Llevad la tarjeta de embarque en el móvil.</div></li>
           </ol>
-          <p class="note">Es Nochebuena: muchos restaurantes, tiendas y taquillas cierran antes o no abren. No dejéis entradas ni trámites para la mañana del 24.</p>
+          <p class="note">Es Nochebuena: muchos restaurantes, tiendas y taquillas cierran antes o no abren. No dejéis nada para la mañana del 24.</p>
         </div>
       </article>
     </section>
@@ -673,12 +682,14 @@
         <ul class="todo" id="todos">
           <li data-id="docs"><input type="checkbox" id="t1"> <label for="t1">DNI o pasaporte en vigor.</label></li>
           <li data-id="salud"><input type="checkbox" id="t2"> <label for="t2">Tarjeta sanitaria europea y/o seguro de viaje.</label></li>
-          <li data-id="vuelos"><input type="checkbox" id="t3"> <label for="t3">Cuando tengáis los vuelos: guardar localizador, confirmar equipaje y hacer el check-in online.</label></li>
+          <li data-id="checkin-ida"><input type="checkbox" id="t3"> <label for="t3">Sábado 19/12 a partir de las 10:05: check-in online de la ida (FR2766) en <a href="https://www.ryanair.com/es/es/check-in">Ryanair</a> y guardar la tarjeta de embarque en el móvil. En el aeropuerto cobran si no está hecho.</label></li>
+          <li data-id="equipaje"><input type="checkbox" id="t3b"> <label for="t3b">Comprobar en <a href="https://www.ryanair.com/">ryanair.com</a> el equipaje de la reserva UTDESR. En la tarifa básica, lo habitual es una bolsa pequeña de bajo asiento (40×20×25 cm).</label></li>
           <li data-id="apps"><input type="checkbox" id="t4"> <label for="t4">Instalar PID Lítačka y Bolt antes de salir. <a href="https://app.pidlitacka.cz/">Lítačka</a> · <a href="https://bolt.eu/">Bolt</a></label></li>
           <li data-id="masna"><input type="checkbox" id="t5"> <label for="t5">El registro no es en el piso: ir primero a Masná 20 con las instrucciones de la agencia.</label></li>
-          <li data-id="late"><input type="checkbox" id="t6"> <label for="t6">Si el vuelo llega después de las 22:00, avisar con antelación (entre 23:30 y 08:00 puede haber suplemento).</label></li>
-          <li data-id="checkinout"><input type="checkbox" id="t7"> <label for="t7">Check-in 15:00–23:30. Check-out el 24 antes de las 10:00 (es Nochebuena).</label></li>
-          <li data-id="ticket"><input type="checkbox" id="t8"> <label for="t8">Billete de transporte: opción A (72 h al aterrizar) o B (90 min al llegar y 72 h al día siguiente). Os diremos cuál cuando sepamos la hora del vuelo.</label></li>
+          <li data-id="checkinout"><input type="checkbox" id="t7"> <label for="t7">Domingo: check-in del piso a partir de las 15:00 (estar en Masná 20 o en el piso hacia las 14:30). Jueves: salir hacia las 7:30 hacia el aeropuerto (el check-out oficial es a las 10:00, pero no da tiempo).</label></li>
+          <li data-id="ticket"><input type="checkbox" id="t8"> <label for="t8">Opción B: el domingo, un billete de 90 min cada uno para el aeropuerto. El lunes, antes de las 7:30, activar el de 72 h (así dura hasta el jueves 7:30).</label></li>
+          <li data-id="checkin-vuelta"><input type="checkbox" id="t8b"> <label for="t8b">Miércoles 23/12 a partir de las 10:10: check-in online de la vuelta (FR3613) y tarjeta de embarque en el móvil.</label></li>
+          <li data-id="salida"><input type="checkbox" id="t8c"> <label for="t8c">Jueves 24, hacia las 7:30: salir hacia el aeropuerto (vuelo 10:10; estar 2 h antes). Bolt unos 30 min; los 4 cabéis en uno normal. Si vais en transporte público, salid un poco antes.</label></li>
           <li data-id="papel"><input type="checkbox" id="t9"> <label for="t9">Si el billete es de papel, picar una sola vez. En la app, activarlo un minuto antes de subir.</label></li>
           <li data-id="dinero"><input type="checkbox" id="t10"> <label for="t10">Pagar en coronas (CZK), no en euros. Efectivo solo en cajeros de banco (Česká spořitelna, Komerční banka, ČSOB, Raiffeisen). Evitar Euronet y las casas de cambio del aeropuerto o de la calle.</label></li>
           <li data-id="castillo"><input type="checkbox" id="t11"> <label for="t11">Comprar las entradas del Castillo en <a href="https://www.hrad.cz/en/prague-castle-for-visitors" target="_blank" rel="noopener">hrad.cz</a> (último acceso de invierno hacia las 16:40; Jardín Real cerrado).</label></li>
@@ -755,7 +766,21 @@
     <section class="block" id="vuelos">
       <h2>Vuelos</h2>
       <div class="card">
-        <p>Aún no tenemos los vuelos ni el localizador. En cuanto los tengáis, los dejamos aquí con el traslado y la recomendación del billete A o B.</p>
+        <p><strong>Ryanair</strong> · 4 pasajeros</p>
+        <div class="code">
+      <span class="code-label">Localizador</span>
+      <span class="code-val" data-copy="UTDESR">UTDESR</span>
+      <button type="button" class="copy" data-copy="UTDESR" aria-label="Copiar UTDESR">Copiar</button>
+    </div>
+        <p><a href="https://www.ryanair.com/">Gestionar la reserva en ryanair.com</a> · <a href="https://www.ryanair.com/es/es/check-in">Check-in online</a></p>
+        <h3>Ida · domingo 20/12</h3>
+        <p><strong>FR2766</strong> · Madrid 10:05 → Praga 13:05 (3 h). Terminal habitual en Praga: <a class="map" href="https://www.google.com/maps/search/?api=1&query=Prague%20Airport%20Terminal%202" target="_blank" rel="noopener">Terminal 2</a> (Schengen; confirmadlo en la tarjeta de embarque).</p>
+        <h3>Vuelta · jueves 24/12</h3>
+        <p><strong>FR3613</strong> · Praga 10:10 → Madrid 13:15. Salid del piso hacia las 7:30 para estar 2 h antes.</p>
+        <h3>Check-in online</h3>
+        <p>El check-in gratuito de la tarifa estándar abre el <strong>19/12 a las 10:05</strong> (ida) y el <strong>23/12 a las 10:10</strong> (vuelta). Hacedlo online y llevad la tarjeta de embarque en el móvil. Si facturáis en el aeropuerto, Ryanair cobra un recargo.</p>
+        <h3>Equipaje</h3>
+        <p>En la tarifa básica, lo habitual es una bolsa pequeña de bajo asiento, de <strong>40×20×25 cm</strong>. Confirmad en vuestra reserva de <a href="https://www.ryanair.com/">ryanair.com</a> si tenéis también maleta de cabina o facturada, porque las normas y lo incluido pueden variar.</p>
       </div>
     </section>
   </main>
