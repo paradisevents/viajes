@@ -385,6 +385,8 @@
       font-style: italic;
     }
     table.phrase tr:last-child td { border-bottom: 0; }
+    #pendientes { scroll-margin-top: calc(var(--days-nav-h) + var(--safe-t) + .25rem); }
+    #recomendaciones, #telefonos, #practico, #danzante, #apartamento { scroll-margin-top: calc(var(--days-nav-h) + var(--safe-t) + .25rem); }
     #checo { scroll-margin-top: calc(var(--days-nav-h) + var(--safe-t) + .25rem); }
   </style>
 </head>
@@ -392,6 +394,7 @@
 <body>
   <nav class="days-nav" aria-label="Días del viaje">
     <div class="inner">
+      <a href="#pendientes">✅ No olvidar</a>
       <a href="#d20">Dom 20</a>
       <a href="#d21">Lun 21</a>
       <a href="#d22">Mar 22</a>
@@ -399,6 +402,9 @@
       <a href="#d24">Jue 24</a>
       <a href="#transporte">🚇 Transporte</a>
       <a href="#checo">🗣️ Checo</a>
+      <a href="#recomendaciones">⭐ Recomendaciones</a>
+      <a href="#telefonos">📞 Teléfonos</a>
+      <a href="tel:112">🆘 Emergencias 112</a>
     </div>
   </nav>
   <header class="hero">
