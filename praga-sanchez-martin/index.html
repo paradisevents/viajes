@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="googlebot" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#5c121c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Praga">
+  <title>Praga · 20–24 dic · Sánchez Martín</title>
+  <link rel="icon" href="assets/icon.jpg">
+  <link rel="apple-touch-icon" href="assets/icon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:ital,wght@0,450;0,600;0,700;1,450&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #241c16;
+      --muted: #5e5146;
+      --paper: #f6efe4;
+      --paper-2: #efe3d2;
+      --card: #fffaf3;
+      --wine: #8a1f2b;
+      --wine-deep: #5c121c;
+      --gold: #b8893a;
+      --gold-2: #e8d5a8;
+      --ok: #1f6b4a;
+      --warn: #8a3d00;
+      --line: rgba(36,28,22,.12);
+      --shadow: 0 10px 28px rgba(36,28,22,.08);
+      --radius: 18px;
+      --safe-b: env(safe-area-inset-bottom, 0px);
+      --safe-t: env(safe-area-inset-top, 0px);
+      --days-nav-h: 3.4rem;
+    }
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--days-nav-h) + var(--safe-t));
+    }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.45;
+      padding-bottom: calc(5.8rem + var(--safe-b));
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--wine); }
+    a.map {
+      color: var(--wine-deep);
+      text-decoration-color: var(--gold);
+      text-underline-offset: 3px;
+      font-weight: 600;
+    }
+    .wrap { width: min(42rem, 100%); margin: 0 auto; padding: 0 1rem; }
+    header.hero {
+      position: relative;
+      color: #fffaf3;
+      min-height: 18rem;
+      display: flex;
+      align-items: flex-end;
+      background: #2a1814 center/cover no-repeat;
+      background-image: linear-gradient(180deg, rgba(36,16,16,.15) 0%, rgba(36,16,16,.55) 55%, rgba(28,10,12,.92) 100%), url("assets/hero.webp");
+    }
+    header.hero .wrap { padding: 1.2rem 1rem 1.4rem; }
+    .eyebrow {
+      font-size: .78rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--gold-2);
+      font-weight: 600;
+      margin: 0 0 .35rem;
+    }
+    h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 700;
+      font-size: 2.35rem;
+      line-height: 1.05;
+      margin: 0 0 .3rem;
+    }
+    .sub { margin: 0; color: #f3e6d4; font-size: 1.02rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .85rem; }
+    .chip {
+      background: rgba(255,250,243,.14);
+      border: 1px solid rgba(232,213,168,.35);
+      color: #fffaf3;
+      border-radius: 999px;
+      padding: .2rem .65rem;
+      font-size: .8rem;
+    }
+    h2 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.45rem;
+      margin: 0 0 .7rem;
+    }
+    h3 {
+      font-size: 1.02rem;
+      margin: 1rem 0 .35rem;
+    }
+    section.block { padding: 1.35rem 0 .2rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1rem 1rem 1.05rem;
+      margin: 0 0 .8rem;
+    }
+    .card.alert {
+      border-color: #e4b07a;
+      background: #fff4e5;
+    }
+    .card.ok {
+      border-color: #b7dcc9;
+      background: #f1f8f4;
+    }
+    .muted { color: var(--muted); }
+    .small { font-size: .9rem; color: var(--muted); }
+    p { margin: .35rem 0; }
+    .tl { list-style: none; margin: 0; padding: 0; }
+    .tl li {
+      display: grid;
+      grid-template-columns: 4.6rem 1fr;
+      gap: .65rem;
+      padding: .55rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .tl li:first-child { border-top: 0; }
+    .tl time, .when {
+      font-weight: 700;
+      color: var(--wine-deep);
+      font-variant-numeric: tabular-nums;
+      font-size: .95rem;
+    }
+    .day {
+      margin: 0 0 1.2rem;
+      background: var(--card);
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      scroll-margin-top: calc(var(--days-nav-h) + var(--safe-t) + .25rem);
+    }
+    .day.is-today { outline: 3px solid var(--wine); outline-offset: 3px; }
+    .day-cover {
+      position: relative;
+      min-height: 9.2rem;
+      color: #fffaf3;
+      display: flex;
+      align-items: flex-end;
+      padding: 1rem;
+      background: #2a1814 center/cover no-repeat;
+    }
+    .day-cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,.05), rgba(20,10,10,.78));
+    }
+    .day-cover .txt { position: relative; z-index: 1; }
+    .day-num {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 2.2rem;
+      line-height: 1;
+      margin: 0;
+    }
+    .day-name { margin: .15rem 0 0; font-weight: 600; letter-spacing: .02em; }
+    .day-body { padding: .9rem 1rem 1rem; }
+    .code {
+      display: flex;
+      align-items: baseline;
+      gap: .5rem;
+      flex-wrap: wrap;
+      background: #f3ead4;
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: .55rem .7rem;
+      margin: .45rem 0;
+    }
+    .code-label { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
+    .code-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      font-size: 1.12rem;
+      letter-spacing: .04em;
+    }
+    button.copy {
+      margin-left: auto;
+      background: var(--wine);
+      color: #fffaf3;
+      border: 0;
+      border-radius: 999px;
+      padding: .28rem .7rem;
+      font: 600 .8rem "Source Sans 3", system-ui, sans-serif;
+    }
+    button.copy.done { background: var(--ok); }
+    .call {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .7rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: .75rem .9rem;
+      margin: 0 0 .55rem;
+      text-decoration: none;
+      color: inherit;
+    }
+    .call strong { display: block; font-size: 1rem; }
+    .call span { color: var(--muted); font-size: .88rem; }
+    .call .btn {
+      flex: 0 0 auto;
+      background: var(--ok);
+      color: #fff;
+      border-radius: 999px;
+      padding: .45rem .8rem;
+      font-weight: 700;
+      font-size: .85rem;
+    }
+    .res-row {
+      display: grid;
+      grid-template-columns: 2rem 1fr;
+      gap: .7rem;
+      align-items: start;
+      padding: .85rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .res-row:first-of-type { border-top: 0; }
+    .res-row img { width: 2rem; height: 2rem; object-fit: contain; margin-top: .15rem; }
+    .todo { list-style: none; margin: 0; padding: 0; }
+    .todo li {
+      display: flex;
+      gap: .65rem;
+      align-items: flex-start;
+      padding: .55rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .todo li:first-child { border-top: 0; }
+    .todo input {
+      margin-top: .28rem;
+      width: 1.15rem;
+      height: 1.15rem;
+      accent-color: var(--wine);
+      flex: 0 0 auto;
+    }
+    .todo li.done label { text-decoration: line-through; color: var(--muted); }
+    .tag {
+      display: inline-block;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      padding: .12rem .5rem;
+      background: var(--gold-2);
+      color: var(--wine-deep);
+    }
+    .tag.warn { background: #f3d1b0; color: var(--warn); }
+    .tag.ok { background: #cfe8da; color: var(--ok); }
+    nav.bottom {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: rgba(246,239,228,.94);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+      padding: .35rem .4rem calc(.35rem + var(--safe-b));
+      display: flex;
+      justify-content: center;
+      z-index: 20;
+    }
+    nav.bottom .inner {
+      width: min(42rem, 100%);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: .15rem;
+    }
+    nav.bottom a {
+      text-align: center;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+      padding: .35rem .1rem;
+      border-radius: 12px;
+    }
+    nav.bottom a:hover, nav.bottom a:focus { background: var(--paper-2); }
+    .ico { display: block; font-size: 1.05rem; margin-bottom: .05rem; }
+    .note {
+      background: var(--paper-2);
+      border-radius: 12px;
+      padding: .7rem .8rem;
+      margin: .55rem 0 0;
+      font-size: .92rem;
+    }
+    footer {
+      padding: 1rem 0 1.2rem;
+      color: var(--muted);
+      font-size: .82rem;
+      text-align: center;
+    }
+    .hoy-card[hidden] { display: none !important; }
+    nav.days-nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246,239,228,.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding-top: var(--safe-t);
+    }
+    nav.days-nav .inner {
+      width: min(42rem, 100%);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: nowrap;
+      gap: .35rem;
+      padding: .4rem .75rem;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+    nav.days-nav a {
+      flex: 1 0 auto;
+      white-space: nowrap;
+      text-align: center;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+      padding: .4rem .7rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+    nav.days-nav a.is-active {
+      background: var(--wine-deep);
+      color: #fffaf3;
+      border-color: var(--wine-deep);
+    }
+    .checo-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
+    }
+    table.phrase {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    table.phrase th,
+    table.phrase td {
+      padding: .45rem .35rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+      overflow-wrap: break-word;
+      font-size: .9rem;
+    }
+    table.phrase th {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--wine-deep);
+      background: var(--paper-2);
+    }
+    table.phrase th:nth-child(1),
+    table.phrase td:nth-child(1) { width: 32%; }
+    table.phrase th:nth-child(2),
+    table.phrase td:nth-child(2) { width: 36%; }
+    table.phrase th:nth-child(3),
+    table.phrase td:nth-child(3) { width: 32%; }
+    table.phrase td:nth-child(2) { font-weight: 700; }
+    table.phrase td:nth-child(3) {
+      color: var(--muted);
+      font-style: italic;
+    }
+    table.phrase tr:last-child td { border-bottom: 0; }
+    #checo { scroll-margin-top: calc(var(--days-nav-h) + var(--safe-t) + .25rem); }
+  </style>
+</head>
+
+<body>
+  <nav class="days-nav" aria-label="Días del viaje">
+    <div class="inner">
+      <a href="#d20">Dom 20</a>
+      <a href="#d21">Lun 21</a>
+      <a href="#d22">Mar 22</a>
+      <a href="#d23">Mié 23</a>
+      <a href="#d24">Jue 24</a>
+      <a href="#transporte">🚇 Transporte</a>
+      <a href="#checo">🗣️ Checo</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Chuleta de viaje</p>
+      <h1>Praga</h1>
+      <p class="sub">Sánchez Martín · 20 – 24 dic 2026</p>
+      <div class="chips">
+        <span class="chip">Plaza de la Ciudad Vieja</span>
+        <span class="chip">20–24 dic</span>
+        <span class="chip">4 noches</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="block" id="hoy">
+      <h2>Hoy</h2>
+      <article class="card hoy-card" data-day="pre">
+        <p><span class="tag warn">Antes de viajar</span></p>
+        <p>Fechas: <strong>20–24 de diciembre de 2026</strong>. Aún no están los vuelos: en cuanto los tengáis, actualizamos traslados y os decimos si os conviene la opción A o la B del billete de 72 h.</p>
+        <p>Instalad ya <a href="https://app.pidlitacka.cz/">PID Lítačka</a> y <a href="https://bolt.eu/">Bolt</a>. El registro del apartamento no es en el piso: es en <a class="map" href="https://www.google.com/maps/search/?api=1&query=Masn%C3%A1+20%2C+Praha+1" target="_blank" rel="noopener">Masná 20</a>. <a href="#pendientes">Checklist →</a></p>
+      </article>
+      <article class="card hoy-card" data-day="2026-12-20" hidden>
+        <p><span class="tag">Domingo 20 · llegada</span></p>
+        <p>Primero el registro en <a class="map" href="https://www.google.com/maps/search/?api=1&query=Masn%C3%A1+20%2C+Praha+1" target="_blank" rel="noopener">Masná 20</a> (la agencia os envía las instrucciones; no se hace en el piso). Check-in a partir de las 15:00. Si llegáis después de las 22:00, hay que avisarlo.</p>
+        <p>Estáis en la <a class="map" href="https://www.google.com/maps/search/?api=1&query=Starom%C4%9Bstsk%C3%A9%20n%C3%A1m%C4%9Bst%C3%AD%2C%20Praha" target="_blank" rel="noopener">Plaza de la Ciudad Vieja</a>: mercadillo, Reloj Astronómico e iglesia de Týn.</p>
+        <p><a href="#d20">Ver el día completo →</a></p>
+      </article>
+      <article class="card hoy-card" data-day="2026-12-21" hidden>
+        <p><span class="tag">Lunes 21</span></p>
+        <p>Puente Carlos, Malá Strana y Kampa, andando desde casa (~10 min al puente). Por la tarde, Barrio Judío (8 min). No cojáis tours en la torre del Reloj ni en Petřín.</p>
+        <p><a href="#d21">Ver el día completo →</a></p>
+      </article>
+      <article class="card hoy-card" data-day="2026-12-22" hidden>
+        <p><span class="tag">Martes 22</span></p>
+        <p>Castillo (Palacio Real Viejo, San Vito, San Jorge, Callejón del Oro) y bajada por Strahov a Petřín. El funicular va incluido en el billete de 24 h o 72 h. Cuidado con el hielo.</p>
+        <p><a href="#d22">Ver el día completo →</a></p>
+      </article>
+      <article class="card hoy-card" data-day="2026-12-23" hidden>
+        <p><span class="tag">Miércoles 23</span></p>
+        <p><strong>Imprescindible:</strong> subir a la terraza de la <a class="map" href="https://www.google.com/maps/search/?api=1&query=Tan%C4%8D%C3%ADc%C3%AD+d%C5%AFm+Jir%C3%A1skovo+n%C3%A1m%C4%9Bst%C3%AD+Praha" target="_blank" rel="noopener">Casa Danzante</a> (Glass Bar, 10:00–22:00). Por la tarde, recomendaciones (tiro en Dlouhá, cerveza, mercadillos).</p>
+        <p><a href="#d23">Ver el día completo →</a></p>
+      </article>
+      <article class="card hoy-card" data-day="2026-12-24" hidden>
+        <p><span class="tag warn">Jueves 24 · Nochebuena</span></p>
+        <p>Check-out del apartamento <strong>antes de las 10:00</strong>. Muchos sitios cierran antes de lo habitual. El traslado al aeropuerto depende de la hora del vuelo (aún por confirmar).</p>
+        <p><a href="#d24">Ver el día completo →</a></p>
+      </article>
+      <article class="card hoy-card" data-day="post" hidden>
+        <p><span class="tag">Viaje terminado</span></p>
+        <p>Esta chuleta era para el 20–24 de diciembre de 2026.</p>
+      </article>
+    </section>
+
+    <section class="block" id="apartamento">
+      <h2>Apartamento</h2>
+      <div class="card">
+        <p><strong>Old Town Square Apartment 3*</strong> · 2 habitaciones · solo alojamiento (sin desayuno).</p>
+        <p>En la <a class="map" href="https://www.google.com/maps/search/?api=1&query=Starom%C4%9Bstsk%C3%A9%20n%C3%A1m%C4%9Bst%C3%AD%2C%20Praha" target="_blank" rel="noopener">Plaza de la Ciudad Vieja</a> (Staroměstské náměstí), Praha 1.</p>
+        <p>Entrada: 15:00–23:30 · Salida: antes de las 10:00. Recepción de la agencia: 08:00–22:00.</p>
+        <p><strong>El registro no se hace en el piso.</strong> Es en <a class="map" href="https://www.google.com/maps/search/?api=1&query=Masn%C3%A1+20%2C+110+00+Praha+1" target="_blank" rel="noopener">Masná 20, Praha 1, 110 00</a>, a unos 4 min andando de la plaza. La agencia os envía las instrucciones de entrada. Id ahí primero, antes de subir al apartamento.</p>
+        <p>Si llegáis después de las 22:00, hay que avisarlo con antelación. Entre las 23:30 y las 08:00 puede haber suplemento.</p>
+        <p class="small">Metro más cercano: <a class="map" href="https://www.google.com/maps/search/?api=1&query=metro%20Starom%C4%9Bstsk%C3%A1%2C%20Praha" target="_blank" rel="noopener">Staroměstská</a> (línea A), a unos 5 min andando.</p>
+      </div>
+    </section>
+
+    <section class="block" id="danzante">
+      <h2>Imprescindible: Casa Danzante</h2>
+      <div class="card ok">
+        <p><span class="tag ok">No os lo perdáis</span></p>
+        <p>La <strong><a class="map" href="https://www.google.com/maps/search/?api=1&query=Tan%C4%8D%C3%ADc%C3%AD+d%C5%AFm+Jir%C3%A1skovo+n%C3%A1m%C4%9Bst%C3%AD+6+Praha" target="_blank" rel="noopener">Casa Danzante</a></strong> (Tančící dům), en <a class="map" href="https://www.google.com/maps/search/?api=1&query=Jir%C3%A1skovo+n%C3%A1m%C4%9Bst%C3%AD+6%2C+Praha" target="_blank" rel="noopener">Jiráskovo náměstí 6</a>. Hay que <strong>subir a la terraza</strong> (Glass Bar), no quedarse solo en la fachada.</p>
+        <p>Horario de la terraza y el bar: <strong>todos los días, 10:00–22:00</strong>.</p>
+        <p>Entrada: <strong>150 CZK</strong> por persona (unos 6 €). Si pedís una consumición, baja a <strong>75 CZK</strong>. Menores de 12 años, gratis. El ascensor llega al último piso; a la terraza hay unas 25 escaleras más (no es accesible en silla de ruedas).</p>
+        <p>Desde el apartamento: unos <strong>25 min andando</strong> siguiendo el río, o tranvía (por ejemplo desde la zona del Teatro Nacional). Hueco pensado: <a href="#d23">miércoles 23</a>, a última hora de la tarde o al anochecer.</p>
+        <p><a href="https://www.glassbar.cz/viewpoint" target="_blank" rel="noopener">Reservar o consultar el mirador</a> · <a href="https://www.dancinghouse.cz/" target="_blank" rel="noopener">Casa Danzante</a></p>
+        <a class="call" href="tel:+420703651330">
+          <div><strong>Glass Bar</strong><span>+420 703 651 330</span></div>
+          <span class="btn">Llamar</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="block" id="transporte">
+      <h2>Metro y transporte</h2>
+      <div class="card">
+        <h3><img src="assets/pid.png" alt="" width="18" height="18" style="display:inline;vertical-align:-3px;margin-right:.25rem"> App PID Lítačka</h3>
+        <p>Comprad los billetes en la app <strong>PID Lítačka</strong> (a veces la oiréis como «Litóvka»: el nombre correcto es Lítačka). Instalarla <strong>antes de salir de casa</strong>.</p>
+        <p><a href="https://app.pidlitacka.cz/">Abrir app.pidlitacka.cz</a> · <a href="https://apps.apple.com/cz/app/pid-l%C3%ADta%C4%8Dka/id983071129">App Store</a> · <a href="https://play.google.com/store/apps/details?id=cz.dpp.pidlitacka">Google Play</a> · tarifas en <a href="https://pid.cz/jizdne-a-tarif/">pid.cz</a></p>
+        <p>En la app: <strong>Tickets → Buy ticket (Praha) → elegir el billete → pagar → activar un minuto antes de subir</strong>. Mostrad el QR al revisor.</p>
+
+        <h3>Precios (adulto, 15–60 años)</h3>
+        <p><strong>30 min</strong> (sencillo corto): 36 CZK en la app / 39 CZK en papel. <strong>No incluye</strong> el funicular de Petřín.</p>
+        <p><strong>90 min</strong> (billete básico): 46 CZK en la app / 50 CZK en papel (unos 1,90 €). <strong>No incluye</strong> el funicular.</p>
+        <p><strong>24 h</strong>: 140 CZK en la app / 150 CZK en papel. <strong>Sí incluye</strong> el funicular.</p>
+        <p><strong>72 h</strong>: 340 CZK en la app / 350 CZK en papel. <strong>Sí incluye</strong> el funicular.</p>
+        <p>Funicular suelto, si no lleváis el de 24 h o 72 h: 90 CZK en la app / 100 CZK en papel.</p>
+        <p class="small">Mayores de 60–65 años tienen tarifa reducida en 30 min, 90 min y 24 h (la de 72 h no tiene descuento). El pago contactless dentro del vehículo sale al precio de papel, más caro.</p>
+
+        <h3>¿72 h al llegar, o al día siguiente?</h3>
+        <p>La mejor opción depende de <strong>a qué hora aterricéis</strong>. Cuando sepamos el vuelo, os recomendaremos una. Mientras tanto, las dos quedan así:</p>
+        <p><strong>Opción A.</strong> Al llegar, comprad y activad ya el billete de <strong>72 h</strong> (340 CZK en la app). Cubre el trayecto del aeropuerto al centro, el resto de ese día, los dos siguientes y el funicular. Compensa si llegáis a mediodía o por la tarde y vais a moveros en transporte ese mismo día.</p>
+        <p><strong>Opción B.</strong> Al llegar, un billete <strong>básico de 90 min</strong> (46 CZK) para ir del aeropuerto al centro (o uno de 30 min si el trayecto es muy corto). Al día siguiente activáis el de <strong>72 h</strong>. Compensa si llegáis por la noche y casi no usaréis transporte ese día, para no gastar el primer día de las 72 h.</p>
+
+        <h3>Billete de papel</h3>
+        <p>Se compra en máquinas, en los infocentros DPP de la T1 y la T2, o a veces en recepción. <strong>Hay que picar (validar) una sola vez</strong> al empezar a usarlo. Si lo picáis otra vez, se anula. Un billete por persona.</p>
+
+        <h3>Dónde vale (y dónde no)</h3>
+        <p>Vale en metro, tranvía, bus, trolebús 59 y trenes PID dentro de Praga. El de 24 h y el de 72 h incluyen el <strong>funicular de Petřín</strong>.</p>
+        <p><strong>No vale en el Airport Express (AE)</strong>, que sale de la estación principal (Hlavní nádraží) y cuesta 200 CZK por persona.</p>
+        <p>Sin billete válido, la multa es 2.000 CZK (1.200 si se paga al momento).</p>
+
+        <h3>Del aeropuerto al apartamento</h3>
+        <p>Llegada habitual: <a class="map" href="https://www.google.com/maps/search/?api=1&query=Prague%20Airport%20Terminal%202" target="_blank" rel="noopener">Terminal 2</a> (Schengen).</p>
+        <p><strong>Lo más cómodo, con maletas:</strong> <a href="https://bolt.eu/">Bolt</a> o Uber, unos 25–30 min hasta la Plaza de la Ciudad Vieja. Recogida en las zonas <strong>P1 / P2 / PB EXPRESS</strong>, no en la puerta de la terminal. No aceptéis taxis que os aborden dentro.</p>
+        <p><a href="https://apps.apple.com/app/bolt-fast-affordable-rides/id675033630">Bolt en App Store</a> · <a href="https://play.google.com/store/apps/details?id=ee.mtakso.client">Bolt en Google Play</a></p>
+        <p><strong>En transporte público:</strong> trolebús <strong>59</strong> desde la T2 hasta <a class="map" href="https://www.google.com/maps/search/?api=1&query=N%C3%A1dra%C5%BE%C3%AD%20Veleslav%C3%ADn%2C%20Praha" target="_blank" rel="noopener">Nádraží Veleslavín</a> y metro A hasta <a class="map" href="https://www.google.com/maps/search/?api=1&query=metro%20Starom%C4%9Bstsk%C3%A1%2C%20Praha" target="_blank" rel="noopener">Staroměstská</a>. Luego 5 min andando al piso. Unos 45 min en total. Si no lleváis el de 72 h, usad uno de 90 min.</p>
+      </div>
+    </section>
+
+    <section class="block" id="dias">
+      <h2>Día a día</h2>
+
+      <article class="day" id="d20">
+        <div class="day-cover" style="background-image:linear-gradient(180deg, rgba(0,0,0,.05), rgba(20,10,10,.78)), url('assets/d29.webp');">
+          <div class="txt">
+            <p class="day-num">20</p>
+            <p class="day-name">Domingo · llegada</p>
+          </div>
+        </div>
+        <div class="day-body">
+          <p class="small">Aún no hay hora de vuelo. En cuanto la tengamos, encajamos el traslado y os decimos si os conviene la opción A o la B del transporte.</p>
+          <ol class="tl">
+            <li><time>Aeropuerto</time><div>De la <a class="map" href="https://www.google.com/maps/search/?api=1&query=Prague%20Airport%20Terminal%202" target="_blank" rel="noopener">Terminal 2</a> al centro: Bolt o Uber (25–30 min; recogida en P1/P2/PB EXPRESS) o trolebús 59 + metro A hasta <a class="map" href="https://www.google.com/maps/search/?api=1&query=metro%20Starom%C4%9Bstsk%C3%A1%2C%20Praha" target="_blank" rel="noopener">Staroměstská</a> (unos 45 min). <a href="#transporte">Detalle del billete →</a></div></li>
+            <li><time>Antes del piso</time><div>Registro en <a class="map" href="https://www.google.com/maps/search/?api=1&query=Masn%C3%A1+20%2C+110+00+Praha+1" target="_blank" rel="noopener">Masná 20, Praha 1</a> (4 min andando de la plaza). La agencia os manda las instrucciones de entrada. No se registra en el apartamento. Check-in 15:00–23:30; si llegáis después de las 22:00, avisad.</div></li>
+            <li><time>Atardecer / noche</time><div>Estáis en la <a class="map" href="https://www.google.com/maps/search/?api=1&query=Starom%C4%9Bstsk%C3%A9%20n%C3%A1m%C4%9Bst%C3%AD%2C%20Praha" target="_blank" rel="noopener">Plaza de la Ciudad Vieja</a>: mercadillo de Navidad (10:00–22:00, hasta el 6/1), <a class="map" href="https://www.google.com/maps/search/?api=1&query=Reloj%20Astron%C3%B3mico%2C%20Starom%C4%9Bstsk%C3%A9%20n%C3%A1m%C4%9Bst%C3%AD%2C%20Praha" target="_blank" rel="noopener">Reloj Astronómico</a> e iglesia de <a class="map" href="https://www.google.com/maps/search/?api=1&query=Iglesia%20de%20T%C3%BDn%2C%20Starom%C4%9Bstsk%C3%A9%20n%C3%A1m%C4%9Bst%C3%AD%2C%20Praha" target="_blank" rel="noopener">Týn</a>. No cojáis los tours que se venden junto a la torre del Reloj.</div></li>
+            <li><time>Cena</time><div>Puestos del mercado, o <a class="map" href="https://www.google.com/maps/search/?api=1&query=Lok%C3%A1l%20Dlouh%C3%A1%2C%20Praha" target="_blank" rel="noopener">Lokál Dlouhá</a> (a 5 min). Alternativa: <a class="map" href="https://www.google.com/maps/search/?api=1&query=Lok%C3%A1l%20Hamburk%2C%20Praha" target="_blank" rel="noopener">Lokál Hamburk</a>.</div></li>
+          </ol>
+          <div id="mercadillos">
+          <h3>Mercadillos de Navidad</h3>
+          <p><strong><a class="map" href="https://www.google.com/maps/search/?api=1&query=Starom%C4%9Bstsk%C3%A9%20n%C3%A1m%C4%9Bst%C3%AD%2C%20Praha" target="_blank" rel="noopener">Plaza de la Ciudad Vieja</a></strong>, en la puerta de casa. Del 28/11 al 6/1, de 10:00 a 22:00, con el árbol grande y espectáculos.</p>
+          <p><strong><a class="map" href="https://www.google.com/maps/search/?api=1&query=V%C3%A1clavsk%C3%A9%20n%C3%A1m%C4%9Bst%C3%AD%2C%20Praha" target="_blank" rel="noopener">Plaza de Wenceslao</a></strong> (parte baja, hacia Můstek). Del 28/11 al 6/1, de 10:00 a 22:00. Unos 10–12 min andando.</p>
+          <p><strong><a class="map" href="https://www.google.com/maps/search/?api=1&query=N%C3%A1m%C4%9Bst%C3%AD%20Republiky%2C%20Praha" target="_blank" rel="noopener">Náměstí Republiky</a></strong>. De 10:00 a 21:00. Unos 8–10 min andando.</p>
+          <p><strong><a class="map" href="https://www.google.com/maps/search/?api=1&query=N%C3%A1m%C4%9Bst%C3%AD%20M%C3%ADru%2C%20Praha" target="_blank" rel="noopener">Náměstí Míru</a></strong>. De 10:00 a 20:00, junto a la iglesia de Santa Ludmila. Metro A desde Staroměstská hasta Náměstí Míru, o unos 20–25 min andando.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="day" id="d21">
+        <div class="day-cover" style="background-image:linear-gradient(180deg, rgba(0,0,0,.05), rgba(20,10,10,.78)), url('assets/d30.webp');">
+          <div class="txt">
+            <p class="day-num">21</p>
+            <p class="day-name">Lunes · puente y Malá Strana</p>
+          </div>
+        </div>
+        <div class="day-body">
+          <ol class="tl">
+            <li><time>Mañana</time><div>Salid andando de casa hacia el <a class="map" href="https://www.google.com/maps/search/?api=1&query=Puente%20Carlos%2C%20Praha" target="_blank" rel="noopener">Puente Carlos</a> (unos 10 min). Cuidado con el hielo en las losas. Seguid a <a class="map" href="https://www.google.com/maps/search/?api=1&query=Kampa%2C%20Praha" target="_blank" rel="noopener">Kampa</a>, <a class="map" href="https://www.google.com/maps/search/?api=1&query=Mal%C3%A1%20Strana%2C%20Praha" target="_blank" rel="noopener">Malá Strana</a> y, si os apetece, el <a class="map" href="https://www.google.com/maps/search/?api=1&query=Klementinum%2C%20Praha" target="_blank" rel="noopener">Klementinum</a> al volver.</div></li>
+            <li><time>Comida</time><div>Recomendación: <a class="map" href="https://www.google.com/maps/search/?api=1&query=Pork%27s%20Vodi%C4%8Dkova%2C%20Vodi%C4%8Dkova%2017%2C%20Praha%201" target="_blank" rel="noopener">Pork's Vodičkova</a> (Vodičkova 17), a unos 12 min del piso. Conviene reservar: <a href="mailto:vodickova@porks.cz">vodickova@porks.cz</a> · <a href="tel:+420775151518">+420 775 151 518</a>.</div></li>
+            <li><time>Tarde</time><div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Barrio%20Jud%C3%ADo%20Josefov%2C%20Praha" target="_blank" rel="noopener">Barrio Judío (Josefov)</a>, a 8 min andando de casa, y vuelta a los mercadillos de la plaza.</div></li>
+          </ol>
+          <p class="note">Haced esta ruta por vuestra cuenta. No cojáis el free tour que queda frente a la joyería Cartier en la Plaza de la Ciudad Vieja (paraguas amarillo y rojo), ni los tours que se venden en la torre del Reloj Astronómico o en la de Petřín.</p>
+          <p class="small">Los mercadillos abren todos los días: Ciudad Vieja y Wenceslao 10:00–22:00, Náměstí Republiky 10:00–21:00, Náměstí Míru 10:00–20:00. <a href="#mercadillos">Mapas →</a></p>
+        </div>
+      </article>
+
+      <article class="day" id="d22">
+        <div class="day-cover" style="background-image:linear-gradient(180deg, rgba(0,0,0,.05), rgba(20,10,10,.78)), url('assets/d1.webp');">
+          <div class="txt">
+            <p class="day-num">22</p>
+            <p class="day-name">Martes · castillo y Petřín</p>
+          </div>
+        </div>
+        <div class="day-body">
+          <ol class="tl">
+            <li><time>Mañana</time><div>Subid al <a class="map" href="https://www.google.com/maps/search/?api=1&query=Castillo%20de%20Praga%2C%20Praha" target="_blank" rel="noopener">Castillo de Praga</a>. Desde casa: unos 35–40 min andando por el Puente Carlos, o metro A hasta <a class="map" href="https://www.google.com/maps/search/?api=1&query=metro%20Malostr%C3%A1nsk%C3%A1%2C%20Praha" target="_blank" rel="noopener">Malostranská</a> y tranvía 22 hasta Pražský hrad (unos 30 min). Comprad las entradas oficiales del circuito con antelación: <a href="https://www.hrad.cz/en/prague-castle-for-visitors" target="_blank" rel="noopener">hrad.cz</a>.</div></li>
+            <li><time>En el recinto</time><div>Empezad por el <a class="map" href="https://www.google.com/maps/search/?api=1&query=Palacio%20Real%2C%20Castillo%20de%20Praga%2C%20Praha" target="_blank" rel="noopener">Palacio Real Viejo</a> y seguid a la <a class="map" href="https://www.google.com/maps/search/?api=1&query=Catedral%20de%20San%20Vito%2C%20Castillo%20de%20Praga%2C%20Praha" target="_blank" rel="noopener">catedral de San Vito</a>, la basílica de San Jorge y el Callejón del Oro. En invierno el último acceso suele ser hacia las 16:40 y cierra a las 17:00; la catedral puede cortar la entrada antes (hacia las 15:40). El Jardín Real está cerrado de noviembre a febrero. Cuidado con el hielo.</div></li>
+            <li><time>Comida</time><div>Opción junto al castillo: <a class="map" href="https://www.google.com/maps/search/?api=1&query=Kuchy%C5%88%2C%20Salmovsk%C3%BD%20pal%C3%A1c%2C%20Hrad%C4%8Dansk%C3%A9%20n%C3%A1m.%20186/1%2C%20Praha" target="_blank" rel="noopener">Kuchyň</a> (Hradčanské nám. 186/1). Conviene reservar.</div></li>
+            <li><time>Tarde</time><div>Bajad andando por <a class="map" href="https://www.google.com/maps/search/?api=1&query=Monasterio%20de%20Strahov%2C%20Praha" target="_blank" rel="noopener">Strahov</a> hacia <a class="map" href="https://www.google.com/maps/search/?api=1&query=Petřínská%20rozhledna%2C%20Praha" target="_blank" rel="noopener">Petřín</a> (unos 30 min; puede haber hielo). El <a class="map" href="https://www.google.com/maps/search/?api=1&query=Lanová%20dráha%20Petřín%2C%20Praha" target="_blank" rel="noopener">funicular</a> (estación de abajo: Újezd) circula de 7:00 a 22:15, cada 10–15 min, y va <strong>incluido en el billete de 24 h o 72 h</strong>. No os bajéis en la parada de en medio (Nebozízek). Un coche no llega a la estación de arriba: el Bolt se coge en Újezd.</div></li>
+            <li><time>Opcional</time><div>Torre de Petřín: 10:00–18:00, 250 CZK; el ascensor son 150 CZK más (299 escalones si subís a pie). Laberinto de espejos: 150 CZK. Combo torre + laberinto: 300 CZK. Se compra en taquilla o en Prague City Tourism / ColosseumTicket. El parque y el funicular merecen más que la torre si andáis justos de tiempo o de ganas.</div></li>
+            <li><time>Noche</time><div>Opción en Malá Strana: <a class="map" href="https://www.google.com/maps/search/?api=1&query=U%20Glaubic%C5%AF%2C%20Malostransk%C3%A9%20n%C3%A1m%C4%9Bst%C3%AD%2C%20Praha" target="_blank" rel="noopener">U Glaubiců</a> (Malostranské náměstí), a unos 20 min andando de casa, o vuelta a los mercadillos de la plaza.</div></li>
+          </ol>
+          <p class="note">Bajar de Petřín andando son 20–25 min por caminos empinados, a menudo con hielo. Mejor bajar en el funicular.</p>
+        </div>
+      </article>
+
+      <article class="day" id="d23">
+        <div class="day-cover" style="background-image:linear-gradient(180deg, rgba(0,0,0,.05), rgba(20,10,10,.78)), url('assets/d2.webp');">
+          <div class="txt">
+            <p class="day-num">23</p>
+            <p class="day-name">Miércoles · Casa Danzante</p>
+          </div>
+        </div>
+        <div class="day-body">
+          <ol class="tl">
+            <li><time>Mañana</time><div>Ciudad Nueva a ritmos tranquilos, o lo que os haya quedado pendiente de la plaza y Wenceslao. Si queréis una cerveza artesana: <a class="map" href="https://www.google.com/maps/search/?api=1&query=Beer+Point+Craft+Beer+Pub+Mezibransk%C3%A1+19+Praha" target="_blank" rel="noopener">Beer Point</a> (Mezibranská 19), 11:00–23:00, a unos 20 min andando o en metro.</div></li>
+            <li><time>Tarde / atardecer</time><div><strong>Imprescindible:</strong> subid a la terraza de la <a class="map" href="https://www.google.com/maps/search/?api=1&query=Tan%C4%8D%C3%ADc%C3%AD+d%C5%AFm+Jir%C3%A1skovo+n%C3%A1m%C4%9Bst%C3%AD+6+Praha" target="_blank" rel="noopener">Casa Danzante</a>. 10:00–22:00, 150 CZK (75 CZK si pedís consumición). Unos 25 min andando desde casa, río abajo. <a href="#danzante">Detalle, mapa y reserva →</a></div></li>
+            <li><time>Opcional</time><div>Tiro: <a class="map" href="https://www.google.com/maps/search/?api=1&query=Shooting+Range+Prague+Dlouh%C3%A1+6+Praha" target="_blank" rel="noopener">Shooting Range Prague</a>, Dlouhá 6, a 5 min del piso, abierto hasta las 22:00, tel. <a href="tel:+420773777477">+420 773 777 477</a>. Alternativa más completa, un poco más lejos: <a class="map" href="https://www.google.com/maps/search/?api=1&query=Prague+Armory+Kolbenova+438/7+Praha" target="_blank" rel="noopener">Prague Armory</a> (Kolbenova 438/7), metro B hasta Kolbenova, <a href="https://praguearmory.cz/reservation">reservar</a>, tel. <a href="tel:+420245501255">+420 245 501 255</a>.</div></li>
+            <li><time>Noche</time><div>Mercadillos en la plaza de casa, o una última cerveza cerca.</div></li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="day" id="d24">
+        <div class="day-cover" style="background-image:linear-gradient(180deg, rgba(0,0,0,.05), rgba(20,10,10,.78)), url('assets/d3.webp');">
+          <div class="txt">
+            <p class="day-num">24</p>
+            <p class="day-name">Jueves · Nochebuena · salida</p>
+          </div>
+        </div>
+        <div class="day-body">
+          <ol class="tl">
+            <li><time>10:00</time><div>Check-out del apartamento. Dejad el piso antes de las 10:00.</div></li>
+            <li><time>Al aeropuerto</time><div>Aún no hay hora de vuelo. Lo más cómodo con maletas: Bolt o Uber a la <a class="map" href="https://www.google.com/maps/search/?api=1&query=Prague%20Airport%20Terminal%202" target="_blank" rel="noopener">Terminal 2</a> (unos 30–40 min). Más barato: metro A desde <a class="map" href="https://www.google.com/maps/search/?api=1&query=metro%20Starom%C4%9Bstsk%C3%A1%2C%20Praha" target="_blank" rel="noopener">Staroměstská</a> hasta <a class="map" href="https://www.google.com/maps/search/?api=1&query=N%C3%A1dra%C5%BE%C3%AD%20Veleslav%C3%ADn%2C%20Praha" target="_blank" rel="noopener">Nádraží Veleslavín</a> y trolebús 59 hasta la T2, unos 40–50 min. El Airport Express no admite el billete PID y cuesta 200 CZK.</div></li>
+          </ol>
+          <p class="note">Es Nochebuena: muchos restaurantes, tiendas y taquillas cierran antes o no abren. No dejéis entradas ni trámites para la mañana del 24.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="block" id="checo">
+      <h2>Chuleta de checo</h2>
+      <div class="card">
+        <div class="checo-scroll">
+          <table class="phrase">
+            <thead>
+              <tr>
+                <th scope="col">Español</th>
+                <th scope="col">Checo</th>
+                <th scope="col">Cómo se pronuncia</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Hola</td><td>Dobrý den (formal) / Ahoj (informal)</td><td>dó-brii den / á-hoi</td></tr>
+              <tr><td>Adiós</td><td>Na shledanou</td><td>na sjle-da-nou</td></tr>
+              <tr><td>Gracias</td><td>Děkuji</td><td>dié-ku-yi</td></tr>
+              <tr><td>Muchas gracias</td><td>Děkuji moc</td><td>dié-ku-yi mots</td></tr>
+              <tr><td>Por favor / De nada</td><td>Prosím</td><td>pró-siim</td></tr>
+              <tr><td>Sí / No</td><td>Ano / Ne</td><td>á-no / ne</td></tr>
+              <tr><td>Perdón (para pasar o disculparse)</td><td>Promiňte</td><td>pró-miñ-te</td></tr>
+              <tr><td>No hablo checo</td><td>Nemluvím česky</td><td>né-mlu-viim ches-ki</td></tr>
+              <tr><td>¿Habla inglés?</td><td>Mluvíte anglicky?</td><td>mlu-vii-te án-glits-ki</td></tr>
+              <tr><td>La cuenta, por favor</td><td>Zaplatím, prosím</td><td>zá-pla-tiim pró-siim</td></tr>
+              <tr><td>¿Puedo pagar con tarjeta?</td><td>Můžu platit kartou?</td><td>múu-zhu plá-tit kar-tou</td></tr>
+              <tr><td>Una cerveza / Dos cervezas</td><td>Jedno pivo / Dvě piva</td><td>yed-no pí-vo / dvie pí-va</td></tr>
+              <tr><td>Agua sin gas</td><td>Neperlivá voda</td><td>né-per-li-vaa vó-da</td></tr>
+              <tr><td>Sin alcohol</td><td>Nealkoholické</td><td>né-al-ko-ho-lits-ké</td></tr>
+              <tr><td>¡Salud! (brindis)</td><td>Na zdraví!</td><td>na zdrá-vii</td></tr>
+              <tr><td>Qué aproveche</td><td>Dobrou chuť</td><td>dó-brou juty</td></tr>
+              <tr><td>¿Dónde está el baño?</td><td>Kde je toaleta?</td><td>gde ye tó-a-le-ta</td></tr>
+              <tr><td>Hombres / Mujeres</td><td>Muži / Ženy</td><td>mú-zhi / zhé-ni</td></tr>
+              <tr><td>¿Cuánto cuesta?</td><td>Kolik to stojí?</td><td>kó-lik to stó-yii</td></tr>
+              <tr><td>Entrada / Salida</td><td>Vchod / Východ</td><td>fjod / vii-jod</td></tr>
+              <tr><td>Abierto / Cerrado</td><td>Otevřeno / Zavřeno</td><td>ó-te-vrzhe-no / zá-vrzhe-no</td></tr>
+              <tr><td>Ayuda</td><td>Pomoc!</td><td>pó-mots</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">En checo el acento cae siempre en la primera sílaba, y la «ř» suena parecida a «rzh».</p>
+      </div>
+    </section>
+
+    <section class="block" id="pendientes">
+      <h2>Para no olvidar</h2>
+      <div class="card">
+        <ul class="todo" id="todos">
+          <li data-id="docs"><input type="checkbox" id="t1"> <label for="t1">DNI o pasaporte en vigor.</label></li>
+          <li data-id="salud"><input type="checkbox" id="t2"> <label for="t2">Tarjeta sanitaria europea y/o seguro de viaje.</label></li>
+          <li data-id="vuelos"><input type="checkbox" id="t3"> <label for="t3">Cuando tengáis los vuelos: guardar localizador, confirmar equipaje y hacer el check-in online.</label></li>
+          <li data-id="apps"><input type="checkbox" id="t4"> <label for="t4">Instalar PID Lítačka y Bolt antes de salir. <a href="https://app.pidlitacka.cz/">Lítačka</a> · <a href="https://bolt.eu/">Bolt</a></label></li>
+          <li data-id="masna"><input type="checkbox" id="t5"> <label for="t5">El registro no es en el piso: ir primero a Masná 20 con las instrucciones de la agencia.</label></li>
+          <li data-id="late"><input type="checkbox" id="t6"> <label for="t6">Si el vuelo llega después de las 22:00, avisar con antelación (entre 23:30 y 08:00 puede haber suplemento).</label></li>
+          <li data-id="checkinout"><input type="checkbox" id="t7"> <label for="t7">Check-in 15:00–23:30. Check-out el 24 antes de las 10:00 (es Nochebuena).</label></li>
+          <li data-id="ticket"><input type="checkbox" id="t8"> <label for="t8">Billete de transporte: opción A (72 h al aterrizar) o B (90 min al llegar y 72 h al día siguiente). Os diremos cuál cuando sepamos la hora del vuelo.</label></li>
+          <li data-id="papel"><input type="checkbox" id="t9"> <label for="t9">Si el billete es de papel, picar una sola vez. En la app, activarlo un minuto antes de subir.</label></li>
+          <li data-id="dinero"><input type="checkbox" id="t10"> <label for="t10">Pagar en coronas (CZK), no en euros. Efectivo solo en cajeros de banco (Česká spořitelna, Komerční banka, ČSOB, Raiffeisen). Evitar Euronet y las casas de cambio del aeropuerto o de la calle.</label></li>
+          <li data-id="castillo"><input type="checkbox" id="t11"> <label for="t11">Comprar las entradas del Castillo en <a href="https://www.hrad.cz/en/prague-castle-for-visitors" target="_blank" rel="noopener">hrad.cz</a> (último acceso de invierno hacia las 16:40; Jardín Real cerrado).</label></li>
+          <li data-id="danzante"><input type="checkbox" id="t12"> <label for="t12">Subir a la terraza de la Casa Danzante (10:00–22:00, 150 CZK; 75 CZK con consumición).</label></li>
+          <li data-id="hielo"><input type="checkbox" id="t13"> <label for="t13">Cuidado con el hielo en el Puente Carlos, el castillo, Strahov y Petřín.</label></li>
+          <li data-id="tours"><input type="checkbox" id="t14"> <label for="t14">No coger tours en la torre del Reloj Astronómico ni en la de Petřín, ni el de los paraguas amarillo y rojo frente a Cartier.</label></li>
+          <li data-id="comida"><input type="checkbox" id="t15"> <label for="t15">En mercadillos y restaurantes, si pedís queso, comprobad que sea pasteurizado. Evitar carne o embutido crudos o poco hechos.</label></li>
+        </ul>
+        <p class="small">Las casillas se guardan solo en este teléfono.</p>
+      </div>
+    </section>
+
+    <section class="block" id="practico">
+      <h2>Práctico</h2>
+      <div class="card">
+        <h3>Dinero</h3>
+        <p>Moneda: coronas (CZK). Pagar siempre en CZK, no en euros (el cambio en zonas turísticas suele ser malo).</p>
+        <p>Usar tarjeta o el móvil. Si el datáfono o el cajero pregunta la moneda, elegir siempre CZK.</p>
+        <p>Efectivo solo en cajeros de banco: Česká spořitelna, Komerční banka, ČSOB o Raiffeisen. Evitar Euronet, los cajeros de colores del centro y las casas de cambio de la calle o del aeropuerto (también las de «0 % comisión»).</p>
+        <p>Propina en restaurantes con mesa: redondear o ~10 %. Decir el total al camarero. En puestos o para llevar, no hace falta.</p>
+        <h3>Clima y ritmo</h3>
+        <p>En diciembre suele hacer frío (alrededor de 0–5 ºC) y puede haber hielo en el castillo, el Puente Carlos y Petřín. Id con calzado con buen agarre e id con calma.</p>
+        <p>El 24 de diciembre es Nochebuena: muchos comercios y restaurantes cierran antes.</p>
+      </div>
+    </section>
+
+    <section class="block" id="recomendaciones">
+      <h2>Otras recomendaciones</h2>
+      <div class="card">
+        <p><strong><a class="map" href="https://www.google.com/maps/search/?api=1&query=Beer+Point+Craft+Beer+Pub+Mezibransk%C3%A1+19+Praha" target="_blank" rel="noopener">Beer Point – Craft Beer Pub</a></strong></p>
+        <p><a class="map" href="https://www.google.com/maps/search/?api=1&query=Beer+Point+Craft+Beer+Pub+Mezibransk%C3%A1+19+Praha" target="_blank" rel="noopener">Mezibranská 19, Nové Město, 110 00 Praha 1</a>. Junto a la parte alta de la plaza de Wenceslao, cerca del Museo Nacional. 11:00–23:00 todos los días.</p>
+        <a class="call" href="tel:+420603844838">
+          <div><strong>Beer Point</strong><span>+420 603 844 838</span></div>
+          <span class="btn">Llamar</span>
+        </a>
+      </div>
+      <div class="card">
+        <p><span class="tag">Opcional</span> <strong>Tiro</strong></p>
+        <p><a class="map" href="https://www.google.com/maps/search/?api=1&query=Shooting+Range+Prague+Dlouh%C3%A1+6+Praha" target="_blank" rel="noopener">Shooting Range Prague</a>, Dlouhá 6: a 5 min del apartamento, hasta las 22:00. Muy práctico por ubicación.</p>
+        <p><a class="map" href="https://www.google.com/maps/search/?api=1&query=Prague+Armory+Kolbenova+438/7+Praha" target="_blank" rel="noopener">Prague Armory</a>, Kolbenova 438/7, Vysočany: más oferta de armas, unos 25–30 min en metro (Staroměstská o Můstek → línea B hasta Kolbenova y 7 min andando). Reserva: <a href="https://praguearmory.cz/reservation">praguearmory.cz/reservation</a>.</p>
+      </div>
+    </section>
+
+    <section class="block" id="telefonos">
+      <h2>Teléfonos</h2>
+      <div class="card">
+        <a class="call" href="tel:112">
+          <div><strong>Emergencias</strong><span>112</span></div>
+          <span class="btn">Llamar</span>
+        </a>
+        <a class="call" href="tel:+420703651330">
+          <div><strong>Glass Bar · Casa Danzante</strong><span>+420 703 651 330</span></div>
+          <span class="btn">Llamar</span>
+        </a>
+        <a class="call" href="tel:+420775151518">
+          <div><strong>Pork's Vodičkova</strong><span>+420 775 151 518</span></div>
+          <span class="btn">Llamar</span>
+        </a>
+        <a class="call" href="tel:+420773777477">
+          <div><strong>Shooting Range Prague</strong><span>+420 773 777 477</span></div>
+          <span class="btn">Llamar</span>
+        </a>
+        <a class="call" href="tel:+420245501255">
+          <div><strong>Prague Armory</strong><span>+420 245 501 255</span></div>
+          <span class="btn">Llamar</span>
+        </a>
+        <a class="call" href="tel:+420603844838">
+          <div><strong>Beer Point</strong><span>+420 603 844 838</span></div>
+          <span class="btn">Llamar</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="block" id="vuelos">
+      <h2>Vuelos</h2>
+      <div class="card">
+        <p>Aún no tenemos los vuelos ni el localizador. En cuanto los tengáis, los dejamos aquí con el traslado y la recomendación del billete A o B.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Chuleta de viaje para la familia Sánchez Martín. No compartir el enlace.</p>
+  </footer>
+
+  <nav class="bottom" aria-label="Secciones">
+    <div class="inner">
+      <a href="#hoy"><span class="ico">✦</span>Hoy</a>
+      <a href="#dias"><span class="ico">☰</span>Días</a>
+      <a href="#transporte"><span class="ico">🚇</span>Bus/metro</a>
+      <a href="#pendientes"><span class="ico">✓</span>Lista</a>
+      <a href="#telefonos"><span class="ico">☎</span>Llamar</a>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const tz = "Europe/Prague";
+      const dayIds = { "2026-12-20": "d20", "2026-12-21": "d21", "2026-12-22": "d22", "2026-12-23": "d23", "2026-12-24": "d24" };
+
+      function pragueDay(date) {
+        return new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
+      }
+
+      function setActiveDay(id) {
+        document.querySelectorAll("nav.days-nav a").forEach(function (a) {
+          const on = a.getAttribute("href") === "#" + id;
+          a.classList.toggle("is-active", on);
+          if (on) a.setAttribute("aria-current", "true");
+          else a.removeAttribute("aria-current");
+        });
+      }
+
+      function navHeight() {
+        const nav = document.querySelector("nav.days-nav");
+        return nav ? nav.getBoundingClientRect().height : 0;
+      }
+
+      function syncNavHeight() {
+        document.documentElement.style.setProperty("--days-nav-h", navHeight() + "px");
+      }
+
+      function revealNavButton(btn) {
+        const inner = document.querySelector("nav.days-nav .inner");
+        if (!btn || !inner) return;
+        const left = btn.offsetLeft;
+        const right = left + btn.offsetWidth;
+        if (left < inner.scrollLeft) inner.scrollLeft = Math.max(0, left - 8);
+        else if (right > inner.scrollLeft + inner.clientWidth) {
+          inner.scrollLeft = right - inner.clientWidth + 8;
+        }
+      }
+
+      function scrollToDay(id, behavior) {
+        const section = document.getElementById(id);
+        if (!section) return;
+        const top = section.getBoundingClientRect().top + window.pageYOffset - navHeight() - 4;
+        window.scrollTo({ top: Math.max(0, top), behavior: behavior || "auto" });
+        const btn = document.querySelector('nav.days-nav a[href="#' + id + '"]');
+        revealNavButton(btn);
+      }
+
+      syncNavHeight();
+
+      const now = new Date();
+      const day = pragueDay(now);
+      let key = day;
+      if (day < "2026-12-20") key = "pre";
+      if (day > "2026-12-24") key = "post";
+      document.querySelectorAll(".hoy-card").forEach(function (el) {
+        el.hidden = el.getAttribute("data-day") !== key;
+      });
+
+      const todayId = dayIds[day] || null;
+      if (todayId) {
+        const section = document.getElementById(todayId);
+        if (section) section.classList.add("is-today");
+      }
+
+      const hash = (window.location.hash || "").replace(/^#/, "");
+      if (!hash && todayId) {
+        const htmlEl = document.documentElement;
+        const prev = htmlEl.style.scrollBehavior;
+        htmlEl.style.scrollBehavior = "auto";
+        scrollToDay(todayId, "auto");
+        htmlEl.style.scrollBehavior = prev;
+        setActiveDay(todayId);
+      } else if (hash && Object.keys(dayIds).some(function (d) { return dayIds[d] === hash; })) {
+        setActiveDay(hash);
+      } else if (todayId) {
+        setActiveDay(todayId);
+      }
+
+      document.querySelectorAll("nav.days-nav a").forEach(function (a) {
+        a.addEventListener("click", function (ev) {
+          const id = (a.getAttribute("href") || "").replace(/^#/, "");
+          ev.preventDefault();
+          setActiveDay(id);
+          scrollToDay(id, "smooth");
+          if (history.replaceState) history.replaceState(null, "", "#" + id);
+          else location.hash = id;
+        });
+      });
+
+      const daySections = document.querySelectorAll("article.day");
+      if ("IntersectionObserver" in window && daySections.length) {
+        const ratios = {};
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { ratios[e.target.id] = e.intersectionRatio; });
+          let bestId = null, best = 0;
+          Object.keys(ratios).forEach(function (id) {
+            if (ratios[id] > best) { best = ratios[id]; bestId = id; }
+          });
+          if (bestId && best > 0) setActiveDay(bestId);
+        }, { rootMargin: "-15% 0px -55% 0px", threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] });
+        daySections.forEach(function (el) { io.observe(el); });
+      }
+
+      document.querySelectorAll("button.copy").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const val = btn.getAttribute("data-copy") || "";
+          const done = function () {
+            btn.textContent = "Copiado";
+            btn.classList.add("done");
+            setTimeout(function () { btn.textContent = "Copiar"; btn.classList.remove("done"); }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(val).then(done).catch(function () {
+              window.prompt("Copiar:", val);
+            });
+          } else {
+            window.prompt("Copiar:", val);
+          }
+        });
+      });
+
+      const storeKey = "praga-sanchez-martin-pendientes-2026";
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(storeKey) || "{}"); } catch (e) {}
+      document.querySelectorAll("#todos li").forEach(function (li) {
+        const id = li.getAttribute("data-id");
+        const input = li.querySelector("input");
+        if (!input || input.disabled) return;
+        if (saved[id]) {
+          input.checked = true;
+          li.classList.add("done");
+        }
+        input.addEventListener("change", function () {
+          saved[id] = input.checked;
+          li.classList.toggle("done", input.checked);
+          try { localStorage.setItem(storeKey, JSON.stringify(saved)); } catch (e) {}
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
